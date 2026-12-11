@@ -6,6 +6,21 @@ import tkinter as tk
 from tkinter import messagebox
 import time
 
+if __package__:
+    from .maze_utils import (
+        add_maze_file,
+        default_maze_label,
+        discover_maze_files,
+        load_maze_file,
+    )
+else:
+    from maze_utils import (
+        add_maze_file,
+        default_maze_label,
+        discover_maze_files,
+        load_maze_file,
+    )
+
 
 def find_path(maze, start=None, target=None, blocked_cells=None, blocked_edges=None):
     maze_start = None
@@ -62,9 +77,39 @@ def find_path(maze, start=None, target=None, blocked_cells=None, blocked_edges=N
     return list(reversed(path))
 
 
+def _is_tree_component(maze, start):
+    seen = {start}
+    queue = deque([start])
+    directed_edges = 0
+
+    while queue:
+        row, column = queue.popleft()
+        for next_row, next_column in (
+            (row - 1, column),
+            (row + 1, column),
+            (row, column - 1),
+            (row, column + 1),
+        ):
+            neighbor = (next_row, next_column)
+            if (
+                0 <= next_row < len(maze)
+                and 0 <= next_column < len(maze[next_row])
+                and maze[next_row][next_column] != "#"
+            ):
+                directed_edges += 1
+                if neighbor not in seen:
+                    seen.add(neighbor)
+                    queue.append(neighbor)
+
+    return directed_edges // 2 == len(seen) - 1
+
+
 def find_paths(maze, count=4):
     first_path = find_path(maze)
     paths = [first_path]
+    if count <= 1 or _is_tree_component(maze, first_path[0]):
+        return paths
+
     path_keys = {tuple(first_path)}
     candidates = []
     candidate_keys = set()
@@ -107,12 +152,13 @@ def find_paths(maze, count=4):
 
 
 class MazeWindow:
-    def __init__(self, root, maze, paths, maze_files, maze_file):
+    def __init__(self, root, maze, paths, maze_files, maze_file, search_seconds):
         self.root = root
         self.maze = maze
         self.paths = paths
         self.maze_files = maze_files
         self.maze_file = maze_file
+        self.search_seconds = search_seconds
         self.cell_size = 22
         self.margin = 18
         self.path_items = [[] for _ in paths]
@@ -183,6 +229,18 @@ class MazeWindow:
             fg="#9fb3bd",
             font=("Segoe UI", 10),
         ).pack(side="right")
+        tk.Label(
+            root,
+            text=(
+                f"Ceļu meklēšanas algoritma laiks (BFS; alternatīvas ar Yen): "
+                f"{self.search_seconds * 1000:.3f} ms"
+            ),
+            bg="#18212b",
+            fg="#9fb3bd",
+            anchor="w",
+            padx=16,
+            pady=4,
+        ).pack(fill="x", pady=(0, 8))
 
         self.canvas = tk.Canvas(
             root,
@@ -436,11 +494,14 @@ class MazeWindow:
         for index, racer in enumerate(self.racers):
             race_time = racer["finish_time"] if racer["finish_time"] is not None else elapsed
             if racer["place"] is None:
-                result = f"P{index + 1} | {racer['steps_taken']} soļi\n{race_time:.1f} s"
+                result = (
+                    f"P{index + 1} | {racer['steps_taken']} soļi\n"
+                    f"Animācija: {race_time:.1f} s"
+                )
             else:
                 result = (
                     f"P{index + 1} | {racer['place']}. vieta\n"
-                    f"{racer['steps_taken']} soļi | {race_time:.1f} s"
+                    f"{racer['steps_taken']} soļi | animācija {race_time:.1f} s"
                 )
             self.result_vars[index].set(result)
 
@@ -476,11 +537,10 @@ class MazeWindow:
 
     def switch_maze(self, maze_file):
         try:
-            maze = [
-                list(line)
-                for line in self.maze_files[maze_file].read_text(encoding="utf-8").splitlines()
-            ]
+            maze = load_maze_file(self.maze_files[maze_file])
+            search_started = time.perf_counter()
             paths = find_paths(maze)
+            search_seconds = time.perf_counter() - search_started
         except (OSError, ValueError) as error:
             self.selected_maze.set(self.maze_file)
             messagebox.showerror("Labirinta kļūda", str(error), parent=self.root)
@@ -490,7 +550,9 @@ class MazeWindow:
             self.root.after_cancel(self.after_id)
         for widget in self.root.winfo_children():
             widget.destroy()
-        MazeWindow(self.root, maze, paths, self.maze_files, maze_file)
+        MazeWindow(
+            self.root, maze, paths, self.maze_files, maze_file, search_seconds
+        )
 
 
 def main():
@@ -503,28 +565,27 @@ def main():
     )
     args = parser.parse_args()
 
-    maze_files = {
-        path.name: path
-        for path in sorted(Path(__file__).parent.glob("maze_*.txt"))
-    }
+    maze_files = discover_maze_files()
     if args.maze_file is not None:
-        maze_files.setdefault(args.maze_file.name, args.maze_file)
-        maze_file = args.maze_file.name
+        maze_file = add_maze_file(maze_files, args.maze_file)
     else:
-        maze_file = "maze_15x25.txt" if "maze_15x25.txt" in maze_files else next(iter(maze_files), None)
+        maze_file = default_maze_label(maze_files)
     if maze_file is None:
         root = tk.Tk()
         root.withdraw()
-        messagebox.showerror("Labirinta kļūda", "Nav atrasts neviens maze_*.txt fails.", parent=root)
+        messagebox.showerror(
+            "Labirinta kļūda",
+            "Maze mapē nav atrasts neviens derīgs .txt labirints.",
+            parent=root,
+        )
         root.destroy()
         return
 
     try:
-        maze = [
-            list(line)
-            for line in maze_files[maze_file].read_text(encoding="utf-8").splitlines()
-        ]
+        maze = load_maze_file(maze_files[maze_file])
+        search_started = time.perf_counter()
         paths = find_paths(maze)
+        search_seconds = time.perf_counter() - search_started
     except (OSError, ValueError) as error:
         root = tk.Tk()
         root.withdraw()
@@ -533,7 +594,7 @@ def main():
         return
 
     root = tk.Tk()
-    MazeWindow(root, maze, paths, maze_files, maze_file)
+    MazeWindow(root, maze, paths, maze_files, maze_file, search_seconds)
     root.mainloop()
 
 

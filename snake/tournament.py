@@ -11,16 +11,32 @@ from snake_env import ACTIONS, SEED, SnakeEnv, map_names
 GAMES_PER_MAP = 20
 MAX_STEPS = 5000
 MOVE_LIMIT = 0.05  # sekundes vienam gājienam
+EXTRA_MAPS = ("karte_4", "karte_5")  # pieejamas spēlei un treniņam, bet turnīrā netiek izmantotas
+
+
+def tournament_maps():
+    """Turnīra kartes: visas `maps/` kartes, izņemot EXTRA_MAPS."""
+    return [name for name in map_names() if name not in EXTRA_MAPS]
+
+
+def agent_paths():
+    """Visi aģenti: snake/<mape>/agent.py un snake/<mape>/<mape>/agent.py."""
+    return sorted(list(ROOT.glob("*/agent.py")) + list(ROOT.glob("*/*/agent.py")))
+
+
+def load_agent(path, suffix=""):
+    """Ielādē vienu aģentu. Atgriež (nosaukums, act). Katra ielāde ir atsevišķa moduļa kopija."""
+    spec = importlib.util.spec_from_file_location(f"snake_{path.parent.name}{suffix}", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return str(getattr(module, "AGENT_NAME", path.parent.name)), module.act
 
 
 def load_agents():
     agents = []
-    for path in sorted(ROOT.glob("*/agent.py")):
+    for path in agent_paths():
         try:
-            spec = importlib.util.spec_from_file_location(f"snake_{path.parent.name}", path)
-            module = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(module)
-            agents.append((str(getattr(module, "AGENT_NAME", path.parent.name)), module.act))
+            agents.append(load_agent(path))
         except Exception as exc:
             print(f"[IZLAISTS] {path.parent.name}: {type(exc).__name__}: {exc}")
     return agents
@@ -44,20 +60,31 @@ def play(act, map_name, seed):
     return env.score, None
 
 
+def print_row(name, means, total, width):
+    print(f"{name[:23]:<24}" + "".join(f"{m:>{width}.1f}" for m in means) + f"{total:>{width}.1f}", flush=True)
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="replace")  # vecāka konsole var nemācēt ā, ē, ķ
-    maps, table = map_names(), []
-    for name, act in load_agents():
+    maps, table = tournament_maps(), []
+    width = max(10, max(len(m) for m in maps) + 2)
+    header = f"{'Aģents':<24}" + "".join(f"{m:>{width}}" for m in maps) + f"{'Vidēji':>{width}}"
+    agents = load_agents()
+    print(f"{len(agents)} aģenti, {len(maps)} kartes, {GAMES_PER_MAP} spēles katrā kartē\n", flush=True)
+    print(header, flush=True)
+    for name, act in agents:
         means, errors = [], []
         for map_name in maps:
             results = [play(act, map_name, SEED + game) for game in range(GAMES_PER_MAP)]
             means.append(sum(score for score, _ in results) / GAMES_PER_MAP)
             errors += [error for _, error in results if error]
-        table.append((sum(means) / len(means), name, means, errors))
-    print(f"{'Aģents':<24}" + "".join(f"{m:>10}" for m in maps) + f"{'Vidēji':>10}")
+        total = sum(means) / len(means)
+        table.append((total, name, means, errors))
+        print_row(name, means, total, width)  # uzreiz, lai redz, ka turnīrs iet uz priekšu
+    print(f"\nKopvērtējums\n{header}")
     for total, name, means, errors in sorted(table, key=lambda row: row[0], reverse=True):
-        print(f"{name[:23]:<24}" + "".join(f"{m:>10.1f}" for m in means) + f"{total:>10.1f}")
+        print_row(name, means, total, width)
         if errors:
             print(f"    kļūdas: {len(errors)}, pirmā: {errors[0]}")
 

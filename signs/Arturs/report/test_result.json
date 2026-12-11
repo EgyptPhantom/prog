@@ -1,0 +1,141 @@
+{
+ "model": "E5",
+ "accuracy": 0.9927157561361837,
+ "macro_f1": 0.9891056610512465,
+ "errors": 92,
+ "n": 12630,
+ "worst_classes": [
+  [
+   "Velosipēdisti",
+   0.9045226130653267
+  ],
+  [
+   "Sniegs / apledojums",
+   0.9130434782608695
+  ],
+  [
+   "Gājēji",
+   0.96
+  ],
+  [
+   "Apļveida kustība",
+   0.972972972972973
+  ],
+  [
+   "Bīstams pagrieziens pa labi",
+   0.9782608695652174
+  ]
+ ],
+ "top_pairs": [
+  [
+   "Velosipēdisti",
+   "Sniegs / apledojums",
+   18
+  ],
+  [
+   "60 km/h",
+   "80 km/h",
+   12
+  ],
+  [
+   "Galvenais ceļš",
+   "Braukt aizliegts",
+   6
+  ],
+  [
+   "Citas briesmas",
+   "Luksofors",
+   6
+  ],
+  [
+   "30 km/h",
+   "50 km/h",
+   3
+  ],
+  [
+   "80 km/h",
+   "100 km/h",
+   3
+  ]
+ ],
+ "top_errors": [
+  {
+   "path": "Test/07330.png",
+   "true": "100 km/h",
+   "pred": "120 km/h",
+   "conf": 0.99982750415802,
+   "true_id": 7,
+   "pred_id": 8,
+   "roi_w": 29,
+   "size": "39×40",
+   "brightness_pct": 0.4399841646872526,
+   "sharpness_pct": 0.1311163895486936
+  },
+  {
+   "path": "Test/02494.png",
+   "true": "50 km/h",
+   "pred": "30 km/h",
+   "conf": 0.9997194409370422,
+   "true_id": 2,
+   "pred_id": 1,
+   "roi_w": 31,
+   "size": "42×48",
+   "brightness_pct": 0.23808392715756135,
+   "sharpness_pct": 0.44061757719714967
+  },
+  {
+   "path": "Test/10135.png",
+   "true": "60 km/h",
+   "pred": "80 km/h",
+   "conf": 0.9971901774406433,
+   "true_id": 3,
+   "pred_id": 5,
+   "roi_w": 16,
+   "size": "27×28",
+   "brightness_pct": 0.38163103721298497,
+   "sharpness_pct": 0.07941409342834521
+  }
+ ],
+ "filters": [
+  [
+   12,
+   "tumšām vietām"
+  ],
+  [
+   4,
+   "vertikālām malām (pāreja no tumša uz gaišu pa labi)"
+  ],
+  [
+   31,
+   "nesarkanajām (baltām/fona) vietām"
+  ],
+  [
+   23,
+   "vertikālām malām (pāreja no gaiša uz tumšu pa labi)"
+  ],
+  [
+   11,
+   "vertikālām malām (pāreja no tumša uz gaišu pa labi)"
+  ],
+  [
+   16,
+   "vertikālām malām (pāreja no gaiša uz tumšu pa labi)"
+  ],
+  [
+   25,
+   "vertikālām malām (pāreja no gaiša uz tumšu pa labi)"
+  ],
+  [
+   22,
+   "horizontālām malām (pāreja no tumša uz gaišu uz leju)"
+  ]
+ ],
+ "sizes": {
+  "train": 31379,
+  "val": 7830,
+  "test": 12630
+ },
+ "same_family_errors": 68,
+ "other_dark_or_blurry": 11,
+ "other_errors": 24
+}

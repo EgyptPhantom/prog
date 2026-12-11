@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="lv"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Ervins — Snake Q-learning atskaite</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#172033}
+section,table{margin:2rem 0}img{max-width:100%;height:auto;border:1px solid #ddd}table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #ddd;padding:.5rem;text-align:left}th{background:#f2f5f9}</style>
+<h1>Čūska, kas mācās — Q-learning</h1>
+<p>Stratēģiju neieraksta ar roku: darbību izvēlas apmācītā Q tabula. Mācīšanās notiek ar epsilon-greedy
+izpēti un Q atjaunošanu pēc katra soļa. Treniņa vides sēklas sākas no 100000; turnīra sēklas netiek izmantotas atlasei.</p>
+
+    <h2>Eksperimenti</h2>
+    <p>Izvēle veikta pēc vidējā rezultāta validācijas sēklās 200–219, nevis turnīra sēklās 42–61.
+    Izvēlētais: <strong>E4 treniņš trīs kartēs</strong>, validācijas vidējais 22.50.</p>
+    <table><thead><tr><th>Eksperiments</th><th>Mainīts</th><th>Validācija</th><th>Q stāvokļi</th><th>Sekundes</th></tr></thead>
+    <tbody><tr><td>E1 bāze</td><td>11 basic_features, karte_1, epsilon nemainās.</td><td>14.00</td><td>247</td><td>0.8</td></tr><tr><td>E2 epsilon samazināšana</td><td>Kā E1, bet epsilon pakāpeniski samazinās.</td><td>8.63</td><td>252</td><td>0.8</td></tr><tr><td>E3 papildu pazīmes</td><td>E2 plus divu soļu briesmas un sasniedzamās lokālās telpas slazda pazīmes.</td><td>10.85</td><td>2694</td><td>13.4</td></tr><tr><td>E4 treniņš trīs kartēs</td><td>E3, maiņus trenējot visās kopīgajās kartēs.</td><td>22.50</td><td>4215</td><td>44.7</td></tr><tr><td>E5 atalgojuma palīgs</td><td>E4 plus neliels treniņa atalgojums par tuvošanos ābolam.</td><td>15.82</td><td>4429</td><td>38.4</td></tr></tbody></table>
+    
+    <h2>Turnīra vērtēšana</h2>
+    <p>Katram aģentam 20 spēles katrā kartē, seed 42–61.</p>
+    <table><thead><tr><th>Karte</th><th>Nejaušais</th><th>Bāzes Q</th><th>Labākais Q</th></tr></thead>
+    <tbody><tr><th>karte_1</th><td>0.0</td><td>21.4</td><td>27.1</td></tr><tr><th>karte_2</th><td>0.0</td><td>15.2</td><td>24.2</td></tr><tr><th>karte_3</th><td>0.1</td><td>6.0</td><td>11.8</td></tr><tr><th>Ervins</th><td>0.0</td><td>4.3</td><td>9.4</td></tr></tbody></table>
+    <section><h2>1. Mācīšanās līkne</h2><p>Līkne rāda, kā atalgojums mainījās treniņa laikā. Visas treniņa sēklas ir atdalītas no turnīra sēklām.</p><img src="1_macisanas.svg" alt="1. Mācīšanās līkne"></section><section><h2>2. Pirms un pēc</h2><p>Attēli rāda izvēlēto politiku pēc atsevišķas apmācības 10, 100 un 1000 spēles.</p><img src="2_pec_10.svg" alt="Pēc 10 spēlēm"><img src="2_pec_100.svg" alt="Pēc 100 spēlēm"><img src="2_pec_1000.svg" alt="Pēc 1000 spēlēm"></section><section><h2>3. Salīdzinājums</h2><p>Nejaušais, bāzes Q un izvēlētais Q aģents tika vērtēti tajās pašās sēklās 42–61.</p><img src="3_salidzinajums.svg" alt="3. Salīdzinājums"></section><section><h2>4. Nāves iemesli</h2><p>Stabiņi rāda katra spēles beigu iemesla proporciju; sienas un ķermenis ir atsevišķi no riņķošanas.</p><img src="4_beigu_iemesli.svg" alt="4. Nāves iemesli"></section><section><h2>5. Siltumkarte</h2><p>Sarkanāks tonis iezīmē biežākās nāves šūnas. Karte Ervins netika izmantota treniņā.</p><img src="5_naves_siltumkarte.svg" alt="5. Siltumkarte"></section>
+</html>

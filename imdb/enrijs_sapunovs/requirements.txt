@@ -1,0 +1,7 @@
+datasets
+scikit-learn
+matplotlib
+pandas
+pyarrow
+scipy
+numpy

@@ -1,0 +1,55 @@
+{
+  "accuracy": 0.9904196357878068,
+  "macro_f1": 0.9848539555754506,
+  "images": 12630,
+  "correct": 12509,
+  "model": "+ ROI",
+  "overfit_epoch": 9,
+  "confusion_pairs": [
+    {
+      "a": "Slidens ceļš",
+      "b": "Sniegs / apledojums",
+      "ab": 0,
+      "ba": 16
+    },
+    {
+      "a": "Bīstams pagrieziens pa labi",
+      "b": "Sniegs / apledojums",
+      "ab": 0,
+      "ba": 10
+    },
+    {
+      "a": "Citas briesmas",
+      "b": "Luksofors",
+      "ab": 9,
+      "ba": 0
+    }
+  ],
+  "filters": "Šajā «30 km/h» attēlā ar gaišo un tumšo laukumu izvietojumu visciešāk saistīta 4. filtra atbilde, bet ar spilgtuma maiņu pie malām — 5. filtra atbilde. Katras pelēktoņu kartes kontrasts pielāgots atsevišķi, lai var saskatīt detaļas.",
+  "errors": [
+    {
+      "image": "error_1.png",
+      "source": "Test/02494.png",
+      "actual": "50 km/h",
+      "predicted": "30 km/h",
+      "confidence": 0.999987956769745,
+      "reason": "Foto ir tumšs, un uz pirmā cipara krīt gaišs plankums. Cipara 5 kreisā mala pazūd ēnā, tāpēc pārējie vilcieni var izskatīties pēc 3."
+    },
+    {
+      "image": "error_2.png",
+      "source": "Test/04833.png",
+      "actual": "Sniegs / apledojums",
+      "predicted": "Slidens ceļš",
+      "confidence": 0.9995704064772436,
+      "reason": "Zīmes iekšpuse ir gandrīz balta. Sniegpārslas stari saplūst dažos tumšos, slīpos vilcienos, kas var atgādināt sānslīdes pēdas."
+    },
+    {
+      "image": "error_3.png",
+      "source": "Test/08051.png",
+      "actual": "60 km/h",
+      "predicted": "80 km/h",
+      "confidence": 0.9990222840495844,
+      "reason": "Zīme ir ēnā, un tumšās pikseļu rindas saplūst. Cipara 6 augšējais atvērums ir grūti saskatāms, tāpēc tas var līdzināties 8."
+    }
+  ]
+}

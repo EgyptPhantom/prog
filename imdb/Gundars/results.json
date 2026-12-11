@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Baseline",
+    "accuracy": 0.88348,
+    "f1": 0.8833353358164123,
+    "vocabulary_size": 74839
+  },
+  {
+    "name": "Bigrams",
+    "accuracy": 0.88676,
+    "f1": 0.8877433680954836,
+    "vocabulary_size": 1520200
+  },
+  {
+    "name": "max_features=20000",
+    "accuracy": 0.89504,
+    "f1": 0.8953831432900088,
+    "vocabulary_size": 20000
+  },
+  {
+    "name": "Stop-vārdi ar noliegumiem",
+    "accuracy": 0.88848,
+    "f1": 0.8889154514303929,
+    "vocabulary_size": 313660
+  },
+  {
+    "name": "Naive Bayes",
+    "accuracy": 0.872,
+    "f1": 0.8669881120625156,
+    "vocabulary_size": 436587
+  }
+]

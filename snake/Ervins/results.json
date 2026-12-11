@@ -1,0 +1,184 @@
+{
+  "selected_experiment": "E4 treniņš trīs kartēs",
+  "validation_score": 22.5,
+  "experiments": [
+    {
+      "name": "E1 bāze",
+      "description": "11 basic_features, karte_1, epsilon nemainās.",
+      "feature_set": "basic",
+      "maps": [
+        "karte_1"
+      ],
+      "episodes": 1200,
+      "epsilon": 0.1,
+      "epsilon_min": 0.1,
+      "epsilon_decay": 1.0,
+      "shaping": 0.0,
+      "states": 247,
+      "seconds": 0.7646675000432879,
+      "validation_score": 14.0
+    },
+    {
+      "name": "E2 epsilon samazināšana",
+      "description": "Kā E1, bet epsilon pakāpeniski samazinās.",
+      "feature_set": "basic",
+      "maps": [
+        "karte_1"
+      ],
+      "episodes": 1200,
+      "epsilon": 1.0,
+      "epsilon_min": 0.02,
+      "epsilon_decay": 0.997,
+      "shaping": 0.0,
+      "states": 252,
+      "seconds": 0.7782915998250246,
+      "validation_score": 8.633333333333335
+    },
+    {
+      "name": "E3 papildu pazīmes",
+      "description": "E2 plus divu soļu briesmas un sasniedzamās lokālās telpas slazda pazīmes.",
+      "feature_set": "extended",
+      "maps": [
+        "karte_1"
+      ],
+      "episodes": 3000,
+      "epsilon": 1.0,
+      "epsilon_min": 0.02,
+      "epsilon_decay": 0.997,
+      "shaping": 0.0,
+      "states": 2694,
+      "seconds": 13.414013299858198,
+      "validation_score": 10.85
+    },
+    {
+      "name": "E4 treniņš trīs kartēs",
+      "description": "E3, maiņus trenējot visās kopīgajās kartēs.",
+      "feature_set": "extended",
+      "maps": [
+        "karte_1",
+        "karte_2",
+        "karte_3"
+      ],
+      "episodes": 10000,
+      "epsilon": 1.0,
+      "epsilon_min": 0.02,
+      "epsilon_decay": 0.998,
+      "shaping": 0.0,
+      "states": 4215,
+      "seconds": 44.719433800084516,
+      "validation_score": 22.5
+    },
+    {
+      "name": "E5 atalgojuma palīgs",
+      "description": "E4 plus neliels treniņa atalgojums par tuvošanos ābolam.",
+      "feature_set": "extended",
+      "maps": [
+        "karte_1",
+        "karte_2",
+        "karte_3"
+      ],
+      "episodes": 10000,
+      "epsilon": 1.0,
+      "epsilon_min": 0.02,
+      "epsilon_decay": 0.998,
+      "shaping": 0.1,
+      "states": 4429,
+      "seconds": 38.37877489998937,
+      "validation_score": 15.816666666666666
+    }
+  ],
+  "evaluation": {
+    "random": {
+      "karte_1": {
+        "mean_score": 0,
+        "causes": {
+          "siena": 20
+        }
+      },
+      "karte_2": {
+        "mean_score": 0,
+        "causes": {
+          "siena": 20
+        }
+      },
+      "karte_3": {
+        "mean_score": 0.05,
+        "causes": {
+          "siena": 20
+        }
+      },
+      "Ervins": {
+        "mean_score": 0,
+        "causes": {
+          "siena": 20
+        }
+      }
+    },
+    "baseline": {
+      "karte_1": {
+        "mean_score": 21.4,
+        "causes": {
+          "ķermenis": 18,
+          "siena": 2
+        }
+      },
+      "karte_2": {
+        "mean_score": 15.25,
+        "causes": {
+          "ķermenis": 17,
+          "riņķošana": 2,
+          "siena": 1
+        }
+      },
+      "karte_3": {
+        "mean_score": 6,
+        "causes": {
+          "ķermenis": 5,
+          "riņķošana": 14,
+          "siena": 1
+        }
+      },
+      "Ervins": {
+        "mean_score": 4.35,
+        "causes": {
+          "siena": 1,
+          "riņķošana": 13,
+          "ķermenis": 6
+        }
+      }
+    },
+    "best": {
+      "karte_1": {
+        "mean_score": 27.05,
+        "causes": {
+          "ķermenis": 15,
+          "riņķošana": 1,
+          "siena": 4
+        }
+      },
+      "karte_2": {
+        "mean_score": 24.25,
+        "causes": {
+          "ķermenis": 11,
+          "siena": 4,
+          "riņķošana": 5
+        }
+      },
+      "karte_3": {
+        "mean_score": 11.85,
+        "causes": {
+          "riņķošana": 13,
+          "ķermenis": 7
+        }
+      },
+      "Ervins": {
+        "mean_score": 9.45,
+        "causes": {
+          "riņķošana": 12,
+          "ķermenis": 5,
+          "siena": 3
+        }
+      }
+    }
+  }
+}

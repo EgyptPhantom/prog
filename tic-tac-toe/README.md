@@ -10,7 +10,10 @@ obligātās funkcijas, bots tiek izlaists, un konsolē parādās iemesls.
 | Fails | Nozīme |
 |---|---|
 | `tournament.py` | Turnīrs |
-| `Test1` – `Test4` | Testa boti |
+| `Test1` | Testa bots „IQ 1”: vājākais; uzvar vai bloķē piecinieku, citādi nejauša rūtiņa blakus akmeņiem |
+| `Test2` | Testa bots „GreedyAI 2”: uzvar vai bloķē piecinieku, citādi labākā rūtiņa pēc savām līnijām (bez pārlases) |
+| `Test3` | Testa bots „Iterative Negamax”: negamax ar alfa-beta un iteratīvu padziļināšanu |
+| `Test4` | Testa bots „Peteris v1”: stiprākais (draudu meklēšana, PVS, transpozīciju tabula) |
 
 ## Kur to izmanto praksē
 

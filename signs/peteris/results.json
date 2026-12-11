@@ -1,0 +1,53 @@
+{
+  "results": [
+    {
+      "name": "0. Bāzes CNN (3 Conv)",
+      "val_acc": 0.9206896424293518,
+      "best_epoch": 14,
+      "seconds": 221
+    },
+    {
+      "name": "1. + BatchNorm",
+      "val_acc": 0.9652618169784546,
+      "best_epoch": 14,
+      "seconds": 291
+    },
+    {
+      "name": "2. + Augmentācija",
+      "val_acc": 0.964112401008606,
+      "best_epoch": 10,
+      "seconds": 282
+    },
+    {
+      "name": "3. + Dropout 0.3",
+      "val_acc": 0.9748403429985046,
+      "best_epoch": 12,
+      "seconds": 270
+    },
+    {
+      "name": "4. + Klašu svari",
+      "val_acc": 0.9651340842247009,
+      "best_epoch": 11,
+      "seconds": 268
+    },
+    {
+      "name": "5. + Roi izgriešana",
+      "val_acc": 0.982758641242981,
+      "best_epoch": 12,
+      "seconds": 266
+    }
+  ],
+  "best": {
+    "name": "5. + Roi izgriešana",
+    "cfg": {
+      "batchnorm": true,
+      "augment": true,
+      "dropout": 0.3,
+      "class_weights": true,
+      "roi": true
+    },
+    "val_acc": 0.982758641242981,
+    "best_epoch": 12,
+    "size": 32
+  }
+}

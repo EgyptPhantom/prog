@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<title>GTSRB ceļa zīmju atpazīšana — Gundars</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 1100px; margin: 2em auto; padding: 0 1em; color: #222;
+          line-height: 1.5; }
+  img { max-width: 100%; border: 1px solid #ddd; }
+  section { margin: 2.5em 0; }
+  table { border-collapse: collapse; margin: 1em 0; }
+  td, th { border: 1px solid #ccc; padding: 4px 10px; text-align: left; }
+  td.num { text-align: right; }
+  .summary { background: #f3f7f3; padding: 1em 1.5em; border-left: 4px solid #4a4; }
+  .concl { background: #f7f7f7; padding: .6em 1em; }
+</style>
+</head>
+<body>
+<h1>Ceļa zīmju atpazīšana ar CNN (GTSRB, 43 klases)</h1>
+<div class="summary"><p><b>Labākais modelis:</b> + klašu svari zaudējumu funkcijā (izvēlēts pēc validācijas, 13. epoha). Validācijā 99,46 %.</p><p><b>Testa kopā (12 630 attēli): accuracy 99,06 %, macro F1 0.9834</b> — mērķis ≥ 95 % sasniegts. Kļūdas: 119 attēlos.</p><table><tr><th>Eksperiments</th><th>Parametri</th><th>Lab. epoha</th><th>Val. accuracy</th><th>Laiks</th></tr><tr><td>Bāzes CNN (2 Conv2D, viss attēls)</td><td class="num">549 355</td><td class="num">13</td><td class="num">92,39 %</td><td class="num">4.0 min</td></tr><tr><td>+ zīmes izgriešana pēc Roi</td><td class="num">549 355</td><td class="num">11</td><td class="num">95,25 %</td><td class="num">6.9 min</td></tr><tr><td>+ 6 Conv2D, BatchNorm, Dropout</td><td class="num">823 051</td><td class="num">14</td><td class="num">99,36 %</td><td class="num">17.1 min</td></tr><tr><td>+ augmentācija (pagrieziens, mērogs, nobīde, spilgtums)</td><td class="num">823 051</td><td class="num">14</td><td class="num">99,37 %</td><td class="num">14.0 min</td></tr><tr><td>+ klašu svari zaudējumu funkcijā</td><td class="num">823 051</td><td class="num">13</td><td class="num">99,46 %</td><td class="num">12.5 min</td></tr></table><p>Testa kopa izmantota tikai šim gala vērtējumam. Eksperimentu salīdzinājums — 4. att., līknes — 3. att.</p><p>9 attēli atskaitē.</p></div>
+<h2>Saturs</h2>
+<ol style="list-style:none;padding-left:0"><li><a href="#fig1">1. att. Katras klases piemēri</a></li>
+<li><a href="#fig2">2. att. Klašu lielums</a></li>
+<li><a href="#fig3">3. att. Treniņa līknes</a></li>
+<li><a href="#fig4">4. att. Eksperimentu salīdzinājums</a></li>
+<li><a href="#fig5">5. att. Zīmju minēšanas režģis</a></li>
+<li><a href="#fig6">6. att. Kļūdu matrica</a></li>
+<li><a href="#fig7">7. att. Vislielākās pārliecības kļūdas</a></li>
+<li><a href="#fig8">8. att. Pirmā slāņa feature maps</a></li>
+<li><a href="#fig9">9. att. F1 katrai klasei</a></li></ol>
+
+<section id="fig1">
+  <h2>1. attēls. Katras klases piemēri</h2>
+  <img src="class_examples.png" alt="Katras klases piemēri">
+  <p class="concl"><b>Secinājums.</b> Zīmes ir dažādā izmērā, apgaismojumā un asumā; daudzas ir tumšas vai izplūdušas. Vairākas klases (ātruma ierobežojumi, brīdinājuma trīsstūri) atšķiras tikai ar iekšējo simbolu — tās būs grūtākās (skat. 6. att.).</p>
+  
+</section>
+<section id="fig2">
+  <h2>2. attēls. Klašu lielums</h2>
+  <img src="class_counts.png" alt="Klašu lielums">
+  <p class="concl"><b>Secinājums.</b> Klases nav līdzsvarotas: treniņā 180–1800 attēli klasē. 19 klasēs ir mazāk par 400 attēliem, tāpēc kopējā accuracy var slēpt sliktu darbu ar retajām klasēm — tāpēc skatāmies arī macro F1 (skat. 9. att.).</p>
+  
+</section>
+<section id="fig3">
+  <h2>3. attēls. Treniņa līknes</h2>
+  <img src="training_curves.png" alt="Treniņa līknes">
+  <p class="concl"><b>Secinājums.</b> Augšā — visi eksperimenti (aplis — mazākais validācijas loss), apakšā — labākais. <b>Bāzes modelis</b> (bez Dropout un augmentācijas) skaidri pārmācās: validācijas loss ir mazākais 7. epohā un pēc tam aug, kamēr treniņa loss turpina krist līdz 0.0016; treniņā tas sasniedz 100,00 %, validācijā tikai 92,39 %. <b>Labākajam modelim</b> validācijas loss mazākais ir 13. epohā (sarkanā līnija), bet pēc tam pieaug tikai par 2 % — pārmācīšanās praktiski nav. To novērš BatchNorm, Dropout, augmentācija un cosine learning rate, kas beigās gandrīz aptur mācīšanos.</p>
+  
+</section>
+<section id="fig4">
+  <h2>4. attēls. Eksperimentu salīdzinājums</h2>
+  <img src="experiments.png" alt="Eksperimentu salīdzinājums">
+  <p class="concl"><b>Secinājums.</b> Katrs uzlabojums pievienots iepriekšējam: + zīmes izgriešana pēc Roi: +2.86 p. p.; + 6 Conv2D, BatchNorm, Dropout: +4.11 p. p.; + augmentācija (pagrieziens, mērogs, nobīde, spilgtums): +0.01 p. p.; + klašu svari zaudējumu funkcijā: +0.09 p. p. Izvēle balstīta tikai uz validācijas kopu.</p>
+  
+</section>
+<section id="fig5">
+  <h2>5. attēls. Zīmju minēšanas režģis</h2>
+  <img src="prediction_grid.png" alt="Zīmju minēšanas režģis">
+  <p class="concl"><b>Secinājums.</b> No 16 grūtajiem testa attēliem (4 tumšākie, 4 izplūdušākie, 4 mazākie un 4 nejauši) pareizi atpazīti 15. Pat ļoti tumšas zīmes modelis bieži atpazīst, jo normalizācija un spilgtuma augmentācija māca neskatīties uz absolūto gaišumu.</p>
+  
+</section>
+<section id="fig6">
+  <h2>6. attēls. Kļūdu matrica</h2>
+  <img src="confusion_matrix.png" alt="Kļūdu matrica">
+  <p class="concl"><b>Secinājums.</b> Gandrīz visa masa ir uz diagonāles. Biežāk jauktās „dvīņu zīmes” ir tabulā zemāk — tās parasti ir vienas formas zīmes, kas atšķiras tikai ar ciparu vai simbolu.</p>
+  <table><tr><th>Īstā → minējums</th><th>Kopā</th><th>īstā → minējums</th><th>pretēji</th></tr><tr><td>Sniegs / apledojums → Velosipēdisti</td><td class="num">20</td><td class="num">20</td><td class="num">0</td></tr><tr><td>Bīstami pagriezieni → Krustojums ar mazāk svarīgu ceļu</td><td class="num">18</td><td class="num">18</td><td class="num">0</td></tr><tr><td>Galvenais ceļš → Braukt aizliegts</td><td class="num">16</td><td class="num">16</td><td class="num">0</td></tr><tr><td>60 km/h → 80 km/h</td><td class="num">7</td><td class="num">7</td><td class="num">0</td></tr><tr><td>Apdzīšanas aizlieguma beigas → Apdzīt aizliegts</td><td class="num">5</td><td class="num">5</td><td class="num">0</td></tr><tr><td>Galvenais ceļš → Visu ierobežojumu beigas</td><td class="num">4</td><td class="num">4</td><td class="num">0</td></tr><tr><td>Krustojums ar mazāk svarīgu ceļu → Gājēji</td><td class="num">4</td><td class="num">4</td><td class="num">0</td></tr><tr><td>Nelīdzens ceļš → Ceļa darbi</td><td class="num">4</td><td class="num">4</td><td class="num">0</td></tr></table>
+</section>
+<section id="fig7">
+  <h2>7. attēls. Vislielākās pārliecības kļūdas</h2>
+  <img src="worst_errors.png" alt="Vislielākās pārliecības kļūdas">
+  <p class="concl"><b>Secinājums.</b> Trīs kļūdas, kurās modelis bija vispārliecinātākais. Iemesli zemāk aprēķināti no attēla izmēra, gaišuma un asuma, salīdzinot ar testa kopas mediānu.</p>
+  <table><tr><th>Fails</th><th>Izmērs</th><th>Īstā</th><th>Minējums</th><th>Pārliecība</th><th>Iespējamais iemesls</th></tr><tr><td>Test/07330.png</td><td>39×40</td><td>100 km/h</td><td>120 km/h</td><td>100,0 %</td><td>Abas zīmes ir ātruma ierobežojums (sarkans aplis ar cipariem) — atšķiras tikai iekšējais simbols.</td></tr><tr><td>Test/11756.png</td><td>28×29</td><td>Galvenais ceļš</td><td>Braukt aizliegts</td><td>100,0 %</td><td>Attēls ir ļoti mazs (28×29 px), detaļas saplūst; attēls ir pārgaismots — krāsas (piem., dzeltenais centrs) izbalējušas līdz baltam.</td></tr><tr><td>Test/02494.png</td><td>42×48</td><td>50 km/h</td><td>30 km/h</td><td>100,0 %</td><td>Attēls ir izplūdis; abas zīmes ir ātruma ierobežojums (sarkans aplis ar cipariem) — atšķiras tikai iekšējais simbols.</td></tr></table>
+</section>
+<section id="fig8">
+  <h2>8. attēls. Pirmā slāņa feature maps</h2>
+  <img src="feature_maps.png" alt="Pirmā slāņa feature maps">
+  <p class="concl"><b>Secinājums.</b> Pirmais Conv2D slānis darbojas kā vienkārši detektori. Šai zīmei: filtrs 16 — vertikālas malas; filtrs 24 — vertikālas malas; filtrs 2 — sarkanā krāsa; filtrs 29 — tumšas vietas (piem., cipari); filtrs 11 — zilā krāsa. Daži filtri izceļ sarkano apli, citi — cipara kontūras; nākamie slāņi no tiem saliek formas un simbolus.</p>
+  
+</section>
+<section id="fig9">
+  <h2>9. attēls. F1 katrai klasei</h2>
+  <img src="per_class_f1.png" alt="F1 katrai klasei">
+  <p class="concl"><b>Secinājums.</b> Sliktākās klases: Bīstami pagriezieni (F1 0.883), Velosipēdisti (F1 0.887), Sniegs / apledojums (F1 0.906). Accuracy 99,06 % ir vidējais pa attēliem, kur lielās klases dominē; macro F1 0.9834 ir vidējais pa klasēm, tāpēc labāk parāda darbu ar retajām klasēm.</p>
+  
+</section>
+<hr><p><small>Atskaiti izveidoja <code>evaluate.py</code>. Visur <code>seed=42</code>.</small></p>
+</body>
+</html>

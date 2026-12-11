@@ -1,0 +1,434 @@
+{
+ "random": {
+  "karte_1": 0.0,
+  "karte_2": 0.1,
+  "karte_3": 0.0,
+  "../peteris_punins/karte": 0.05
+ },
+ "untrained": {
+  "karte_1": 0.15,
+  "karte_2": 0.15,
+  "karte_3": 0.15,
+  "../peteris_punins/karte": 0.1
+ },
+ "experiments": [
+  {
+   "name": "E1 Bāze",
+   "features": "basic",
+   "maps": [
+    "karte_1"
+   ],
+   "episodes": 2000,
+   "alpha": 0.1,
+   "alpha_end": null,
+   "gamma": 0.9,
+   "eps_start": 0.1,
+   "eps_end": 0.01,
+   "eps_decay": 0,
+   "shaping": false,
+   "checkpoint": 0,
+   "seed": 42,
+   "note": "basic_features, tikai karte_1, ε = 0,1 visu laiku",
+   "states": 252,
+   "seconds": 2.5,
+   "eval_tournament": {
+    "karte_1": 19.95,
+    "karte_2": 7.45,
+    "karte_3": 1.7,
+    "../peteris_punins/karte": 3.65
+   },
+   "eval_dev": {
+    "karte_1": 24.4,
+    "karte_2": 8.0,
+    "karte_3": 4.1,
+    "../peteris_punins/karte": 2.2
+   },
+   "deaths": {
+    "karte_1": {
+     "siena": 13,
+     "ķermenis": 87
+    },
+    "karte_2": {
+     "riņķošana": 70,
+     "ķermenis": 27,
+     "siena": 3
+    },
+    "karte_3": {
+     "riņķošana": 86,
+     "ķermenis": 11,
+     "siena": 3
+    },
+    "../peteris_punins/karte": {
+     "riņķošana": 96,
+     "siena": 2,
+     "ķermenis": 2
+    }
+   }
+  },
+  {
+   "name": "E2 ε samazināšana",
+   "features": "basic",
+   "maps": [
+    "karte_1"
+   ],
+   "episodes": 2000,
+   "alpha": 0.1,
+   "alpha_end": null,
+   "gamma": 0.9,
+   "eps_start": 1.0,
+   "eps_end": 0.01,
+   "eps_decay": 0.6,
+   "shaping": false,
+   "checkpoint": 0,
+   "seed": 42,
+   "note": "kā E1, bet ε no 1 līdz 0,01 (vairāk izpētes sākumā)",
+   "states": 254,
+   "seconds": 3.0,
+   "eval_tournament": {
+    "karte_1": 20.45,
+    "karte_2": 5.8,
+    "karte_3": 5.5,
+    "../peteris_punins/karte": 3.2
+   },
+   "eval_dev": {
+    "karte_1": 20.0,
+    "karte_2": 6.8,
+    "karte_3": 4.0,
+    "../peteris_punins/karte": 3.45
+   },
+   "deaths": null
+  },
+  {
+   "name": "E3 Relatīvās pazīmes",
+   "features": "relative",
+   "maps": [
+    "karte_1"
+   ],
+   "episodes": 2000,
+   "alpha": 0.1,
+   "alpha_end": null,
+   "gamma": 0.9,
+   "eps_start": 1.0,
+   "eps_end": 0.01,
+   "eps_decay": 0.6,
+   "shaping": false,
+   "checkpoint": 0,
+   "seed": 42,
+   "note": "briesmas + ābola puse pret čūskas skatu (64 stāvokļi)",
+   "states": 64,
+   "seconds": 3.2,
+   "eval_tournament": {
+    "karte_1": 25.05,
+    "karte_2": 20.85,
+    "karte_3": 7.4,
+    "../peteris_punins/karte": 2.05
+   },
+   "eval_dev": {
+    "karte_1": 27.8,
+    "karte_2": 19.05,
+    "karte_3": 9.95,
+    "../peteris_punins/karte": 1.15
+   },
+   "deaths": null
+  },
+  {
+   "name": "E4 Attālums + strupceļi",
+   "features": "full",
+   "maps": [
+    "karte_1"
+   ],
+   "episodes": 2000,
+   "alpha": 0.1,
+   "alpha_end": null,
+   "gamma": 0.9,
+   "eps_start": 1.0,
+   "eps_end": 0.01,
+   "eps_decay": 0.6,
+   "shaping": false,
+   "checkpoint": 0,
+   "seed": 42,
+   "note": "attālums līdz šķērslim 3 virzienos + strupceļa biti",
+   "states": 683,
+   "seconds": 25.7,
+   "eval_tournament": {
+    "karte_1": 44.6,
+    "karte_2": 22.95,
+    "karte_3": 4.05,
+    "../peteris_punins/karte": 4.25
+   },
+   "eval_dev": {
+    "karte_1": 42.45,
+    "karte_2": 11.1,
+    "karte_3": 8.35,
+    "../peteris_punins/karte": 1.35
+   },
+   "deaths": null
+  },
+  {
+   "name": "E5 Treniņš 3 kartēs",
+   "features": "full",
+   "maps": [
+    "karte_1",
+    "karte_2",
+    "karte_3"
+   ],
+   "episodes": 3000,
+   "alpha": 0.1,
+   "alpha_end": null,
+   "gamma": 0.9,
+   "eps_start": 1.0,
+   "eps_end": 0.01,
+   "eps_decay": 0.6,
+   "shaping": false,
+   "checkpoint": 0,
+   "seed": 42,
+   "note": "E4 pazīmes, kartes pa kārtai",
+   "states": 700,
+   "seconds": 25.5,
+   "eval_tournament": {
+    "karte_1": 42.35,
+    "karte_2": 44.05,
+    "karte_3": 14.4,
+    "../peteris_punins/karte": 21.2
+   },
+   "eval_dev": {
+    "karte_1": 49.1,
+    "karte_2": 37.9,
+    "karte_3": 11.15,
+    "../peteris_punins/karte": 11.1
+   },
+   "deaths": null
+  },
+  {
+   "name": "E6 + aizšķērsots ābols",
+   "features": "blocked",
+   "maps": [
+    "karte_1",
+    "karte_2",
+    "karte_3"
+   ],
+   "episodes": 3000,
+   "alpha": 0.1,
+   "alpha_end": null,
+   "gamma": 0.9,
+   "eps_start": 1.0,
+   "eps_end": 0.01,
+   "eps_decay": 0.6,
+   "shaping": false,
+   "checkpoint": 0,
+   "seed": 42,
+   "note": "+ 2 biti: vai ceļš ābola virzienā aizšķērsots",
+   "states": 1128,
+   "seconds": 30.4,
+   "eval_tournament": {
+    "karte_1": 40.75,
+    "karte_2": 34.9,
+    "karte_3": 18.9,
+    "../peteris_punins/karte": 5.8
+   },
+   "eval_dev": {
+    "karte_1": 41.8,
+    "karte_2": 36.0,
+    "karte_3": 22.0,
+    "../peteris_punins/karte": 7.7
+   },
+   "deaths": null
+  },
+  {
+   "name": "E7 + cits atalgojums",
+   "features": "blocked",
+   "maps": [
+    "karte_1",
+    "karte_2",
+    "karte_3"
+   ],
+   "episodes": 3000,
+   "alpha": 0.1,
+   "alpha_end": null,
+   "gamma": 0.9,
+   "eps_start": 1.0,
+   "eps_end": 0.01,
+   "eps_decay": 0.6,
+   "shaping": true,
+   "checkpoint": 0,
+   "seed": 42,
+   "note": "E6 + treniņā ±0,1 par tuvošanos/attālināšanos no ābola",
+   "states": 1096,
+   "seconds": 27.8,
+   "eval_tournament": {
+    "karte_1": 37.15,
+    "karte_2": 34.35,
+    "karte_3": 14.95,
+    "../peteris_punins/karte": 12.3
+   },
+   "eval_dev": {
+    "karte_1": 41.6,
+    "karte_2": 36.0,
+    "karte_3": 15.05,
+    "../peteris_punins/karte": 9.9
+   },
+   "deaths": null
+  },
+  {
+   "name": "E8 Ilgāks treniņš bez E6",
+   "features": "full",
+   "maps": [
+    "karte_1",
+    "karte_2",
+    "karte_3"
+   ],
+   "episodes": 6000,
+   "alpha": 0.1,
+   "alpha_end": 0.01,
+   "gamma": 0.9,
+   "eps_start": 1.0,
+   "eps_end": 0.01,
+   "eps_decay": 0.6,
+   "shaping": false,
+   "checkpoint": 250,
+   "seed": 42,
+   "note": "E5 pazīmes ar E11 treniņu: vai uzlabojums nāk tikai no treniņa?",
+   "states": 554,
+   "seconds": 38.9,
+   "eval_tournament": {
+    "karte_1": 35.25,
+    "karte_2": 24.35,
+    "karte_3": 18.85,
+    "../peteris_punins/karte": 6.4
+   },
+   "eval_dev": {
+    "karte_1": 34.6,
+    "karte_2": 24.7,
+    "karte_3": 13.55,
+    "../peteris_punins/karte": 5.7
+   },
+   "deaths": null
+  },
+  {
+   "name": "E9 γ = 0,95",
+   "features": "blocked",
+   "maps": [
+    "karte_1",
+    "karte_2",
+    "karte_3"
+   ],
+   "episodes": 6000,
+   "alpha": 0.1,
+   "alpha_end": 0.01,
+   "gamma": 0.95,
+   "eps_start": 1.0,
+   "eps_end": 0.01,
+   "eps_decay": 0.6,
+   "shaping": false,
+   "checkpoint": 250,
+   "seed": 42,
+   "note": "kā E11, bet tālredzīgāka čūska",
+   "states": 1074,
+   "seconds": 52.8,
+   "eval_tournament": {
+    "karte_1": 42.85,
+    "karte_2": 39.6,
+    "karte_3": 30.95,
+    "../peteris_punins/karte": 18.4
+   },
+   "eval_dev": {
+    "karte_1": 40.85,
+    "karte_2": 41.7,
+    "karte_3": 33.7,
+    "../peteris_punins/karte": 16.2
+   },
+   "deaths": null
+  },
+  {
+   "name": "E10 Bez strupceļiem",
+   "features": "no_dead_end",
+   "maps": [
+    "karte_1",
+    "karte_2",
+    "karte_3"
+   ],
+   "episodes": 6000,
+   "alpha": 0.1,
+   "alpha_end": 0.01,
+   "gamma": 0.9,
+   "eps_start": 1.0,
+   "eps_end": 0.01,
+   "eps_decay": 0.6,
+   "shaping": false,
+   "checkpoint": 250,
+   "seed": 42,
+   "note": "E11 bez 3 strupceļa bitiem: cik tie dod?",
+   "states": 363,
+   "seconds": 23.1,
+   "eval_tournament": {
+    "karte_1": 26.3,
+    "karte_2": 25.05,
+    "karte_3": 13.2,
+    "../peteris_punins/karte": 4.05
+   },
+   "eval_dev": {
+    "karte_1": 27.6,
+    "karte_2": 29.0,
+    "karte_3": 13.1,
+    "../peteris_punins/karte": 4.6
+   },
+   "deaths": null
+  },
+  {
+   "name": "E11 Labākais",
+   "features": "blocked",
+   "maps": [
+    "karte_1",
+    "karte_2",
+    "karte_3"
+   ],
+   "episodes": 6000,
+   "alpha": 0.1,
+   "alpha_end": 0.01,
+   "gamma": 0.9,
+   "eps_start": 1.0,
+   "eps_end": 0.01,
+   "eps_decay": 0.6,
+   "shaping": false,
+   "checkpoint": 250,
+   "seed": 42,
+   "note": "E6 + α 0,1→0,01, 6000 spēles, labākā kontrolpunkta tabula",
+   "states": 1259,
+   "seconds": 60.0,
+   "eval_tournament": {
+    "karte_1": 51.75,
+    "karte_2": 49.55,
+    "karte_3": 42.5,
+    "../peteris_punins/karte": 24.4
+   },
+   "eval_dev": {
+    "karte_1": 48.5,
+    "karte_2": 49.7,
+    "karte_3": 39.5,
+    "../peteris_punins/karte": 19.25
+   },
+   "deaths": {
+    "karte_1": {
+     "ķermenis": 79,
+     "siena": 20,
+     "riņķošana": 1
+    },
+    "karte_2": {
+     "ķermenis": 90,
+     "siena": 9,
+     "riņķošana": 1
+    },
+    "karte_3": {
+     "siena": 26,
+     "ķermenis": 72,
+     "riņķošana": 2
+    },
+    "../peteris_punins/karte": {
+     "riņķošana": 70,
+     "ķermenis": 22,
+     "siena": 8
+    }
+   }
+  }
+ ]
+}

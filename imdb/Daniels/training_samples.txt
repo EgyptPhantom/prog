@@ -1,0 +1,19 @@
+Index 20952 | class=1 (positive)
+RAW: Arguably this is a very good "sequel", better than the first live action film 101 Dalmatians. It has good dogs,
+CLEAN: arguably this is a very good "sequel", better than the first live action film 101 dalmatians. it has good dogs,
+
+Index 3648 | class=0 (negative)
+RAW: It's a good thing I didn't watch this while i was pregnant.I definitely would have cried my eyes out and/or
+CLEAN: it's a good thing i didn't watch this while i was pregnant.i definitely would have cried my eyes out and/or
+
+Index 819 | class=0 (negative)
+RAW: This has to be the worst movie I have seen. Madsen fans don't be drawn into this like I was.
+CLEAN: this has to be the worst movie i have seen. madsen fans don't be drawn into this like i was.
+
+Index 24299 | class=1 (positive)
+RAW: "Scarface" has a major cult following even now, 22 years after its release.<br /><br />It has also been widely criticized
+CLEAN: "scarface" has a major cult following even now, 22 years after its release. it has also been widely criticized as
+
+Index 9012 | class=0 (negative)
+RAW: Being born in the 1960's I grew up watching the TV "Movies of the Week" in the early 70's and
+CLEAN: being born in the 1960's i grew up watching the tv "movies of the week" in the early 70's and

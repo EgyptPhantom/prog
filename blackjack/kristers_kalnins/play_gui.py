@@ -325,7 +325,7 @@ class BlackjackTable:
             while i < len(s.hands):
                 hand = s.hands[i]
                 self.active_hand = (s, hand)
-                if is_natural(hand["cards"]):
+                if is_natural(hand["cards"], hand["was_split"]):
                     self.log(f"{s.name}: Blackjack!")
                     hand["done"] = True
                 while not hand["done"]:
@@ -399,10 +399,9 @@ class BlackjackTable:
             second = new_hand(hand["bet"], was_split=True)
             second["cards"] = [c2, self.draw_card()]
             s.hands.insert(i + 1, second)
-            # same quirk as tournament.py: split aces, or a 21 on the first hand, end both hands
+            # each split hand ends on its own: 21, or it is a split ace
             hand["done"] = hand_value(hand["cards"]) >= 21 or c1[:-1] == "A"
-            if hand["done"]:
-                second["done"] = True
+            second["done"] = hand_value(second["cards"]) >= 21 or c2[:-1] == "A"
             self.log(f"{s.name}: split -> {self._describe(hand['cards'])} | {self._describe(second['cards'])}")
         else:
             hand["done"] = True

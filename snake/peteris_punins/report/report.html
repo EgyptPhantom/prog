@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Čūska, kas mācās: atskaite</title><style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#191919;background:#fafafa;margin:0}
+main{max-width:1040px;margin:0 auto;padding:32px 24px 64px;background:#fff}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:40px 0 8px;border-top:1px solid #e6e6e6;padding-top:24px}
+p,li{line-height:1.55;font-size:15px}.muted{color:#666}
+figure{margin:16px 0 8px}figure img{max-width:100%;border:1px solid #eee}
+figcaption{font-size:14px;color:#333;margin-top:6px}figcaption b{color:#191919}
+table{border-collapse:collapse;font-size:13.5px;margin:12px 0;width:100%}
+th,td{border-bottom:1px solid #e6e6e6;padding:6px 8px;text-align:right}th{background:#f4f4f4}
+td:first-child,th:first-child,td.l{text-align:left}tr.best td{background:#eef5fe;font-weight:600}
+.gifs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.gifs img{width:100%}
+.gifs div{font-size:13px;color:#444;text-align:center}
+code{background:#f4f4f4;padding:1px 4px;border-radius:3px}
+</style></head><body><main>
+<h1>Čūska, kas mācās: Q-learning atskaite</h1>
+<p class="muted">Pēteris Puniņš · ģenerēts ar <code>report.py</code> · 2026-12-04 12:10</p>
+
+<h2>Kopsavilkums</h2>
+<p>Čūskai nav ierakstīta stratēģija: tā sāk ar tukšu Q tabulu un spēlē nejauši, un visu iemācās tikai no
+atalgojuma (+10 ābols, −10 nāve, −0,01 solis). Neapmācīta tabula apēd 0,1 ābolu, nejaušais
+aģents 0,0, bāzes Q tabula 9,7, labākais aģents
+<b>47,9</b> ābolu vidēji trijās turnīra kartēs (<a href="#f3">3. attēls</a>). Kartē, kurā tas
+nekad netrenējās, labākais apēd 24,4 ābolu. Kā čūska no nejaušas kļūst mērķtiecīga,
+redzams <a href="#f2">2. attēlā</a>.</p>
+
+<h2>Kā čūska mācās</h2>
+<ol>
+<li><b>Stāvoklis</b> ir īsa skaitļu virkne no laukuma (pazīmes, <code>agent.py</code>). Labākajā aģentā:
+attālums līdz šķērslim taisni/pa labi/pa kreisi (1, 2, 3+), 3 strupceļa biti (vai pēc gājiena čūska nonāk kabatā,
+kurā ir mazāk šūnu nekā tās garums), ābola puse pret čūskas skatu un 2 biti, vai ceļš ābola virzienā ir
+aizšķērsots. Pazīmes tikai apraksta situāciju: tās nesaka, kur iet.</li>
+<li><b>Izvēle:</b> ar varbūtību ε nejauši, citādi gājiens ar lielāko Q(s, a).</li>
+<li><b>Atjaunošana</b> pēc katra soļa: Q(s,a) ← Q(s,a) + α·(r + γ·max Q(s′,a′) − Q(s,a)).</li>
+<li>Turnīrā (<code>agent.py</code>) ε = 0 un tabula vairs nemainās. Treniņa spēlēm lieto sēklas no 1000,
+kontrolpunktu pārbaudei 500–509, eksperimentu salīdzināšanai 2000–2019, turnīra sēklas 42–61 tikai galīgajai
+vērtēšanai (3. attēls).</li>
+</ol>
+
+<h2>Eksperimenti</h2>
+<p>Katrs eksperiments maina vienu lietu pret iepriekšējo. Rezultāts ir vidēji apēstie āboli 20 izstrādes spēlēs
+katrā kartē (sēklas 2000–2019, ε = 0): tās nav ne treniņa, ne turnīra spēles, tāpēc labākā iestatījuma izvēle
+neizmanto turnīru. Kolonna “sava” ir pārnese uz karti, kurā netrenēja neviens aģents. Kā katrs eksperiments mācījās,
+redzams <a href="#f1">1. attēlā</a>.</p>
+<table><tr><th>Eksperiments</th><th>Kas mainīts</th><th>Pazīmes</th><th>Kartes</th><th>Spēles</th><th>Stāvokļi</th><th>karte_1</th><th>karte_2</th><th>karte_3</th><th>sava</th><th>Vid. 3 kartēs</th></tr><tr><td>E1 Bāze</td><td><span class="l">basic_features, tikai karte_1, ε = 0,1 visu laiku</span></td><td>basic</td><td>1</td><td>2000</td><td>252</td><td>24,4</td><td>8,0</td><td>4,1</td><td>2,2</td><td>12,2</td></tr><tr><td>E2 ε samazināšana</td><td><span class="l">kā E1, bet ε no 1 līdz 0,01 (vairāk izpētes sākumā)</span></td><td>basic</td><td>1</td><td>2000</td><td>254</td><td>20,0</td><td>6,8</td><td>4,0</td><td>3,5</td><td>10,3</td></tr><tr><td>E3 Relatīvās pazīmes</td><td><span class="l">briesmas + ābola puse pret čūskas skatu (64 stāvokļi)</span></td><td>relative</td><td>1</td><td>2000</td><td>64</td><td>27,8</td><td>19,1</td><td>9,9</td><td>1,1</td><td>18,9</td></tr><tr><td>E4 Attālums + strupceļi</td><td><span class="l">attālums līdz šķērslim 3 virzienos + strupceļa biti</span></td><td>full</td><td>1</td><td>2000</td><td>683</td><td>42,5</td><td>11,1</td><td>8,3</td><td>1,4</td><td>20,6</td></tr><tr><td>E5 Treniņš 3 kartēs</td><td><span class="l">E4 pazīmes, kartes pa kārtai</span></td><td>full</td><td>3</td><td>3000</td><td>700</td><td>49,1</td><td>37,9</td><td>11,2</td><td>11,1</td><td>32,7</td></tr><tr><td>E6 + aizšķērsots ābols</td><td><span class="l">+ 2 biti: vai ceļš ābola virzienā aizšķērsots</span></td><td>blocked</td><td>3</td><td>3000</td><td>1128</td><td>41,8</td><td>36,0</td><td>22,0</td><td>7,7</td><td>33,3</td></tr><tr><td>E7 + cits atalgojums</td><td><span class="l">E6 + treniņā ±0,1 par tuvošanos/attālināšanos no ābola</span></td><td>blocked</td><td>3</td><td>3000</td><td>1096</td><td>41,6</td><td>36,0</td><td>15,1</td><td>9,9</td><td>30,9</td></tr><tr><td>E8 Ilgāks treniņš bez E6</td><td><span class="l">E5 pazīmes ar E11 treniņu: vai uzlabojums nāk tikai no treniņa?</span></td><td>full</td><td>3</td><td>6000</td><td>554</td><td>34,6</td><td>24,7</td><td>13,6</td><td>5,7</td><td>24,3</td></tr><tr><td>E9 γ = 0,95</td><td><span class="l">kā E11, bet tālredzīgāka čūska</span></td><td>blocked</td><td>3</td><td>6000</td><td>1074</td><td>40,9</td><td>41,7</td><td>33,7</td><td>16,2</td><td>38,8</td></tr><tr><td>E10 Bez strupceļiem</td><td><span class="l">E11 bez 3 strupceļa bitiem: cik tie dod?</span></td><td>no_dead_end</td><td>3</td><td>6000</td><td>363</td><td>27,6</td><td>29,0</td><td>13,1</td><td>4,6</td><td>23,2</td></tr><tr class="best"><td>E11 Labākais</td><td><span class="l">E6 + α 0,1→0,01, 6000 spēles, labākā kontrolpunkta tabula</span></td><td>blocked</td><td>3</td><td>6000</td><td>1259</td><td>48,5</td><td>49,7</td><td>39,5</td><td>19,2</td><td>45,9</td></tr></table>
+
+<h2>1. Mācīšanās līknes</h2>
+<figure id="f1"><img src="learning_curves.png" alt="Mācīšanās līknes katram eksperimentam">
+<figcaption><b>1. attēls. Āboli katrā treniņa spēlē un slīdošais vidējais.</b> Sākumā čūska spēlē nejauši
+(ε ≈ 1), un līkne sāk celties tikai, kad ε samazinās. E1 ar nemainīgu ε = 0,1 mācās ātri, bet apstājas zemu;
+pazīmes ar vairāk informācijas (E4–E11) mācās lēnāk, jo stāvokļu ir vairāk, bet sasniedz vairāk.</figcaption></figure>
+<p>E11 kontrolpunkti (spēle: vidēji āboli uz validācijas sēklām 500–509, ε = 0): 250: 2,7, 500: 10,1, 750: 3,9, 1000: 9,8, 1250: 8,3, 1500: 4,6, 1750: 9,4, 2000: 9,6, 2250: 11,5, 2500: 13,6, 2750: 16,6, 3000: 14,7, 3250: 18,6, 3500: 19,0, 3750: 28,9, 4000: 28,4, 4250: 30,6, 4500: 32,9, 4750: 41,2, 5000: 43,1, 5250: 45,0, 5500: 46,0, 5750: 46,9, 6000: 46,5. Čūska turpina uzlaboties
+vēl ilgi pēc tam, kad ε jau ir minimāls. Saglabā labākā kontrolpunkta tabulu (šoreiz pēc 5750 spēlēm), nevis
+pēdējo, jo starp kontrolpunktiem rezultāts var arī kristies.</p>
+
+<h2>2. Pirms un pēc</h2>
+<div class="gifs" id="f2"><div><img src="snake_10.gif" alt="pēc 10 spēlēm"><br>pēc 10 spēlēm: 0 āboli, 13 soļi, beigas: siena</div><div><img src="snake_100.gif" alt="pēc 100 spēlēm"><br>pēc 100 spēlēm: 0 āboli, 9 soļi, beigas: siena</div><div><img src="snake_1000.gif" alt="pēc 1000 spēlēm"><br>pēc 1000 spēlēm: 6 āboli, 300 soļi, beigas: riņķošana</div><div><img src="snake_final.gif" alt="pēc 6000 spēlēm"><br>pēc 6000 spēlēm: 50 āboli, 1134 soļi, beigas: ķermenis</div></div>
+<p><b>2. attēls. Viena un tā pati spēle kartē karte_3 (sēkla 7000) ar E11 tabulu pēc 10, 100, 1000 spēlēm
+un treniņa beigās (ε = 0).</b> Pēc 10 un 100 spēlēm tabula vēl ir gandrīz tukša un čūska ietriecas sienā, pēc
+1000 spēlēm tā apēd 6 ābolus, bet treniņa beigās 50 un apiet sienas.</p>
+
+<h2>3. Salīdzinājums</h2>
+<figure id="f3"><img src="comparison.png" alt="Nejaušais, bāzes un labākais aģents visās kartēs">
+<figcaption><b>3. attēls. Nejaušais, bāzes un labākais aģents visās kartēs (turnīra sēklas).</b> Bāzes aģents
+kartē karte_1 ir labs, bet kartēs ar sienām krītas par 63% (karte_2) un 91% (karte_3).
+Labākais aģents sienu kartēs zaudē daudz mazāk un spēj arī netrenētajā kartē.</figcaption></figure>
+<table><tr><th>Aģents</th><th>karte_1</th><th>karte_2</th><th>karte_3</th><th>sava (netrenēta)</th><th>Vid. 3 kartēs</th></tr><tr><td>Nejaušais</td><td>0,0</td><td>0,1</td><td>0,0</td><td>0,1</td><td>0,0</td></tr><tr><td>Neapmācīta Q tabula (E11 pazīmes, 0 spēļu)</td><td>0,1</td><td>0,1</td><td>0,1</td><td>0,1</td><td>0,1</td></tr><tr><td>Bāze (E1)</td><td>19,9</td><td>7,5</td><td>1,7</td><td>3,6</td><td>9,7</td></tr><tr class="best"><td>Labākais (E11)</td><td>51,8</td><td>49,5</td><td>42,5</td><td>24,4</td><td>47,9</td></tr></table>
+
+<h2>4. Nāves iemesli</h2>
+<figure id="f4"><img src="deaths.png" alt="Nāves iemesli katrai kartei">
+<figcaption><b>4. attēls. Kāpēc spēle beidzās (100 spēles katrā kartē, sēklas 3000–3099).</b> Bāzes aģents
+kartēs ar sienām vidēji 78% spēļu nomirst no riņķošanas (bada): ābols ir aiz sienas, un tas
+iestrēgst cilpā. Labākais aģents trijās kartēs 80% gadījumu ietriecas pats sevī, tātad tas nomirst,
+kad jau ir garš.</figcaption></figure>
+
+<h2>5. Siltumkarte</h2>
+<figure id="f5"><img src="heatmap.png" alt="Siltumkarte: kur čūska iet bojā">
+<figcaption><b>5. attēls. Kur čūskas galva bija nāves brīdī.</b> Bāzes aģentam nāves sakrājas pie iekšējām sienām un
+stūros, kur tas riņķo vai ietriecas. Labākajam nāves vietas ir izkliedētas pa visu laukumu, jo tas parasti nomirst
+no sava ķermeņa.</figcaption></figure>
+
+<h2>Secinājumi</h2>
+<ul>
+<li><b>Kāpēc bāze krītas sienu kartēs</b> (<a href="#f3">3.</a>, <a href="#f4">4.</a> un <a href="#f5">5.</a>
+attēls): <code>basic_features</code> redz tikai
+1 šūnu uz priekšu un ābola pusi. Stāvoklis “ābols pa labi” izskatās vienādi, vai starp čūsku un ābolu ir siena vai ne,
+tāpēc tabula abos gadījumos iesaka vienu un to pašu: iet uz ābolu. Aiz sienas tas noved cilpā un bada nāvē.
+Turklāt pazīmēs ir absolūtais virziens, tāpēc kartē karte_1 iemācītais bieži neder citā vietā.</li>
+<li><b>Kas palīdzēja</b> (vidēji 3 kartēs, izstrādes sēklas): relatīvās pazīmes (E3 18,9 pret
+E2 10,3) pārnes zināšanas starp virzieniem un uz sienu kartēm; attālums un strupceļi
+(E4 20,6) samazina pašiesprostošanos; treniņš visās kartēs (E5 32,7) dod pieredzi ar sienām.
+“Aizšķērsots ābols” ar 3000 spēlēm (E6 33,3) vēl nepalīdz, jo stāvokļu ir ~2× vairāk un tie nav iemācīti.
+Ar ilgāku treniņu un α samazināšanu tā dod lielāko lēcienu: tas pats treniņš bez šīs pazīmes (E8 24,3) pret
+ar to (E11 45,9). Strupceļa biti ir tikpat svarīgi: tas pats treniņš bez tiem (E10 23,2)
+dod apmēram uz pusi mazāk.</li>
+<li><b>Kas nepalīdzēja</b>: ε samazināšana ar bāzes pazīmēm (E1 12,2 → E2 10,3): stāvokļu
+ir tikai ~250, un ar ε = 0,1 izpētes jau pietiek. Papildu atalgojums par tuvošanos ābolam (E7 30,9) nedeva uzlabojumu; tas
+mudina iet uz ābolu arī tad, kad tas ir aiz sienas un jāiet apkārt. γ = 0,95 (E9 38,8) bija sliktāk nekā
+γ = 0,9.</li>
+<li><b>Pārnese</b>: netrenētajā kartē (cits izmērs 20×14 un garas horizontālas sienas) labākais aģents apēd
+24,4 ābolu (bāze 3,6), jo pazīmes ir relatīvas pret čūsku
+un nav atkarīgas no kartes izmēra. Tomēr tas ir mazāk nekā trenētajās kartēs, un 70% spēļu beidzas ar
+riņķošanu (4. attēls): ap garajām sienām un šauro eju pazīmes atkārtojas, un čūska iestrēgst cilpā, ko treniņa
+kartēs reti satika.</li>
+<li><b>Atšķirība no BFS</b>: BFS katru reizi izrēķina ceļu līdz ābolam, tam nav jāmācās un tas nekļūdās, ja ceļš
+eksistē. Q-learning čūska ceļu nerēķina: tā atceras, kurš gājiens kādā situācijā agrāk deva vairāk atalgojuma, un
+tāpēc var kļūdīties neredzētās situācijās.</li>
+</ul>
+</main></body></html>

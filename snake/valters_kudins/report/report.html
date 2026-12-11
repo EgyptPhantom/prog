@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="lv"><head><meta charset="utf-8"><title>Čūska, kas mācās — Valters Kudiņš</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 1100px; margin: 2em auto; padding: 0 1em; color: #222; }
+img { max-width: 100%; } table { border-collapse: collapse; margin: 1em 0; }
+td, th { border: 1px solid #ccc; padding: 4px 8px; } th { background: #f0f0f0; }
+.gifs { display: flex; gap: 1em; flex-wrap: wrap; } figure { margin: 0; }
+figcaption { font-size: 0.9em; color: #555; } .note { background: #f6f8fa; padding: 0.6em 1em; }
+</style></head><body>
+<h1>Čūska, kas mācās (Q-learning) — Valters Kudiņš</h1>
+<p>Katrs eksperiments trenēts 3000 spēles (E7: 10000) (sēklas no 100000), pēc tam vērtēts bez izpētes
+(ε = 0) turnīra spēlēs ar sēklām 42–61 visās kartēs. "Mana karte" treniņā netiek izmantota
+(pārneses pārbaude). Labākais eksperiments: <b>E7 labākā kopija</b>; tā Q tabula saglabāta
+<code>q_table.json</code>.</p>
+
+<h2>Eksperimentu tabula (vidēji āboli)</h2>
+<table><tr><th>Eksperiments</th><th>Kas mainīts</th><th>karte_1</th><th>karte_2</th><th>karte_3</th><th>mana karte</th>
+<th>Q stāvokļi</th></tr><tr><td>Nejaušais</td><td>gadījuma darbības</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>-</td></tr><tr><td>E1 bāze</td><td>basic_features, karte_1, ε = 0.1 visu laiku</td><td>25.2</td><td>14.0</td><td>7.3</td><td>5.5</td><td>256</td></tr><tr><td>E2 ε samazināšana</td><td>kā E1, bet ε no 1.0 līdz 0.01</td><td>20.8</td><td>22.1</td><td>7.4</td><td>7.2</td><td>256</td></tr><tr><td>E3 savas pazīmes</td><td>kā E2, bet strupceļi + ābols relatīvi pret virzienu</td><td>50.9</td><td>37.8</td><td>15.2</td><td>24.4</td><td>198</td></tr><tr><td>E4 visas kartes</td><td>kā E3, bet treniņš maiņus karte_1, karte_2, karte_3</td><td>50.3</td><td>51.2</td><td>11.3</td><td>25.1</td><td>199</td></tr><tr><td>E5 cits atalgojums</td><td>kā E4, bet treniņā ±0.1 par tuvošanos/attālināšanos ābolam</td><td>43.5</td><td>35.6</td><td>24.1</td><td>24.9</td><td>198</td></tr><tr><td>E6 γ = 0.95</td><td>kā E4, bet γ = 0.95 (tālredzīgāks)</td><td>45.1</td><td>42.9</td><td>13.4</td><td>37.4</td><td>200</td></tr><tr><td>E7 labākā kopija</td><td>kā E4, bet 10000 spēles, ε samazinās lēnāk (0.999); ik 250 spēles pārbauda uz validācijas sēklām un patur labāko Q tabulu (labākā: pēc 8250 spēlēm)</td><td>52.1</td><td>50.2</td><td>37.0</td><td>33.8</td><td>203</td></tr></table>
+
+<h2>1. attēls. Mācīšanās līkne</h2>
+<img src="1_macisanas.png" alt="mācīšanās līknes">
+<p class="note">Ar ε = 0.1 visu laiku (E1) čūska mācās, bet 10 % gājienu ir nejauši, tāpēc tā bieži
+ietriecas. Samazinot ε (E2), sākumā ir vairāk izpētes, beigās gandrīz tikai iemācītais, un līkne kāpj
+augstāk. Lielāko lēcienu dod savas pazīmes (E3–E6): čūska iemācās neielīst strupceļos. E7 līkne
+treniņā ir zemāka, jo ε samazinās lēnāk (vairāk nejaušu gājienu), bet vērtējot bez izpētes tas ir
+labākais aģents (tabula).</p>
+
+<h2>2. attēls. Pirms un pēc</h2>
+<p>Viens un tas pats eksperiments (E7 labākā kopija), Q tabula pēc 10, 100 un 1000 treniņa spēlēm,
+spēle karte_3 ar sēklu 42. Tumšie kvadrāti statiskajos attēlos ir galvas ceļš.</p>
+<div class="gifs"><figure><img src='pec_10.gif' alt='pēc 10 spēlēm'><figcaption>Pēc 10 spēlēm: 0 āboli, 13 soļi, beigas: siena</figcaption></figure><figure><img src='pec_100.gif' alt='pēc 100 spēlēm'><figcaption>Pēc 100 spēlēm: 2 āboli, 34 soļi, beigas: siena</figcaption></figure><figure><img src='pec_1000.gif' alt='pēc 1000 spēlēm'><figcaption>Pēc 1000 spēlēm: 10 āboli, 227 soļi, beigas: siena</figcaption></figure></div>
+<div class="gifs"><img src='pec_10.png' alt='ceļš pēc 10' width='280'><img src='pec_100.png' alt='ceļš pēc 100' width='280'><img src='pec_1000.png' alt='ceļš pēc 1000' width='280'></div>
+<p class="note">Pēc 10 spēlēm Q tabula ir gandrīz tukša, un čūska drīz iet bojā. Ar katru posmu tā
+apēd vairāk ābolu (0 → 2 → 10). E7 ε samazinās lēni, tāpēc pēc
+1000 spēlēm aģents vēl tikai mācās; galīgā Q tabula (E7 labākā kopija) karte_3 apēd vidēji
+37.0 ābolus.</p>
+
+<h2>3. attēls. Salīdzinājums</h2>
+<img src="3_salidzinajums.png" alt="salīdzinājums">
+<p class="note">Nejaušais aģents gandrīz neko neapēd. Bāzes aģents (E1) karte_1 apēd
+25.2 ābolus, bet karte_3 tikai 7.3
+(par 17.9 mazāk). Labākais aģents ir labāks visās kartēs, arī savā kartē, kurā tas
+netika trenēts (33.8 āboli).</p>
+
+<h2>4. attēls. Nāves iemesli</h2>
+<img src="4_naves.png" alt="nāves iemesli">
+<p class="note">Bāzes aģentam karte_3 ir 55 % spēļu
+"riņķošana": ja ābols ir aiz sienas, <code>basic_features</code> rāda tikai "ābols ir pa labi", un čūska
+skrien pret sienu, apgriežas un atkārto to pašu. Labākajam aģentam galvenais iemesls ir paša ķermenis
+(96 % karte_1): ar garu čūsku 3 tuvās šūnas un
+strupceļa pazīme nespēj paredzēt visu.</p>
+
+<h2>5. attēls. Siltumkarte</h2>
+<img src="5_siltumkarte.png" alt="siltumkarte">
+<p class="note">Bojāejas vietas sakoncentrējas pie sienām un kartes malām, it īpaši sienu stūros, kur
+čūska iespiežas šaurā ejā.</p>
+
+<h2>Secinājumi</h2>
+<ul>
+<li>Kāpēc bāzes aģents kartēs ar sienām spēlē sliktāk: tā stāvoklis redz tikai vienu šūnu uz priekšu un
+ābola virzienu. Siena starp čūsku un ābolu stāvoklī nav redzama, tāpēc tas pats stāvoklis prasa
+dažādas darbības, un Q tabula nevar tās atšķirt.</li>
+<li>Savas pazīmes (strupceļš katrā virzienā, ābols relatīvi pret virzienu) deva lielāko uzlabojumu
+(1. attēls, tabula). Relatīvais virziens samazina stāvokļu skaitu, tāpēc mācīšanās ir ātrāka.</li>
+<li>Treniņš vairākās kartēs palīdz kartēs ar sienām un pārnesē uz jaunu karti.</li>
+<li>Papildu atalgojums par tuvošanos ābolam (E5) un γ maiņa (E6) nedeva uzlabojumu; skat. tabulu.</li>
+<li>Q tabula pēc katras spēles mainās, un tās rezultāts svārstās (1. attēls). Ja treniņa laikā
+regulāri pārbauda aģentu uz atsevišķām validācijas spēlēm un patur labāko kopiju (E7), rezultāts ir
+stabilāks, it īpaši karte_3, kur citādi čūska bieži iestrēgst riņķošanā aiz sienas.</li>
+<li>Izmēģināju arī divas papildu pazīmes (vai starp galvu un ābolu ir siena; attālums līdz šķērslim
+priekšā). Tās pasliktināja rezultātu: stāvokļu kļuva 2-4 reizes vairāk, un katru stāvokli treniņā
+redzēja retāk.</li>
+</ul>
+</body></html>

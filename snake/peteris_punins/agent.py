@@ -91,6 +91,28 @@ def dead_end(view):
     return tuple(out)
 
 
+def food_blocked(view):
+    """2 biti: vai taisnā līnijā ābola virzienā (uz priekšu / uz sāniem) pirms ābola līmeņa ir šķērslis.
+    Piemēram, ābols priekšā, bet starp galvu un ābola rindu ir siena: (1, 0)."""
+    if view.food is None:
+        return 0, 0
+    (hr, hc), (fr, fc) = view.snake[0], view.food
+    body = frozenset(view.snake[:-1])
+    out = []
+    for turn in (0, 1):
+        axis = DIRECTIONS[(view.direction + turn) % 4]
+        along = (fr - hr) * axis[0] + (fc - hc) * axis[1]
+        step = _sign(along)
+        if step == 0 or (turn == 0 and step < 0):   # ābols nav šajā virzienā (vai ir aiz muguras)
+            out.append(0)
+            continue
+        dr, dc = axis[0] * step, axis[1] * step
+        blocked = any((hr + dr * k, hc + dc * k) in view.walls or (hr + dr * k, hc + dc * k) in body
+                      for k in range(1, abs(along) + 1))
+        out.append(int(blocked))
+    return tuple(out)
+
+
 def features_basic(view):
     """Bāzes pazīmes no snake_env: 11 biti."""
     return basic_features(view)
@@ -111,11 +133,23 @@ def features_full(view):
     return obstacle_distance(view) + dead_end(view) + food_relative(view)
 
 
+def features_blocked(view):
+    """Kā full, plus vai ceļš ābola virzienā ir aizšķērsots."""
+    return obstacle_distance(view) + dead_end(view) + food_relative(view) + food_blocked(view)
+
+
+def features_no_dead_end(view):
+    """Kā blocked, bet bez strupceļa bitiem (eksperimentam: cik tie dod)."""
+    return obstacle_distance(view) + food_relative(view) + food_blocked(view)
+
+
 FEATURE_SETS = {
     "basic": features_basic,
     "relative": features_relative,
     "distance": features_distance,
     "full": features_full,
+    "blocked": features_blocked,
+    "no_dead_end": features_no_dead_end,
 }
 
 

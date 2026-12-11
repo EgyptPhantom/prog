@@ -1,14 +1,16 @@
 from collections import deque
 from pathlib import Path
+import time
 import tkinter as tk
-from tkinter import ttk
+from tkinter import messagebox, ttk
 
+if __package__:
+    from .maze_utils import discover_maze_files, load_maze_file
+    from .pacman import find_paths
+else:
+    from maze_utils import discover_maze_files, load_maze_file
+    from pacman import find_paths
 
-MAZE_FILES = {
-    "15 x 25": "maze_15x25.txt",
-    "25 x 41": "maze_25x41.txt",
-    "201 x 301": "maze_201x301.txt",
-}
 ANIMATION_DELAY_MS = 5
 
 WALL_COLOR = "#263247"
@@ -32,10 +34,8 @@ LEGEND_TEXT = (
 
 
 def load_maze(file_path):
-    rows = file_path.read_text(encoding="utf-8").splitlines()
-    if not rows or any(len(row) != len(rows[0]) for row in rows):
-        raise ValueError("Labirintam jābūt taisnstūrveida.")
-
+    maze = load_maze_file(file_path)
+    rows = ["".join(row) for row in maze]
     starts = []
     finishes = []
     for row_index, row in enumerate(rows):
@@ -94,35 +94,6 @@ def find_path(maze, start, finish):
     return visited_order, path
 
 
-def find_all_paths(maze, start, finish):
-    paths = []
-    path = [start]
-    on_path = {start}
-    stack = [iter(open_neighbors(maze, start))]
-
-    while stack:
-        try:
-            neighbor = next(stack[-1])
-        except StopIteration:
-            stack.pop()
-            on_path.remove(path.pop())
-            continue
-
-        if neighbor in on_path:
-            continue
-        path.append(neighbor)
-        on_path.add(neighbor)
-        if neighbor == finish:
-            paths.append(tuple(path))
-            on_path.remove(path.pop())
-        else:
-            stack.append(iter(open_neighbors(maze, neighbor)))
-
-    if not paths:
-        raise ValueError("Nav ceļa no A līdz B.")
-    return sorted(paths, key=len)
-
-
 def route_color(path_length, shortest_length, longest_length):
     ratio = 0 if longest_length == shortest_length else (
         (path_length - shortest_length) / (longest_length - shortest_length)
@@ -143,9 +114,10 @@ def route_color(path_length, shortest_length, longest_length):
 
 
 class MazeApp:
-    def __init__(self, root):
+    def __init__(self, root, maze_files, initial_maze):
         self.root = root
-        self.maze_choice = tk.StringVar(value="15 x 25")
+        self.maze_files = maze_files
+        self.maze_choice = tk.StringVar(value=initial_maze)
         self.visited_count = 0
         self.route_index = 0
         self.route_step = 0
@@ -161,9 +133,9 @@ class MazeApp:
         self.maze_selector = ttk.Combobox(
             controls,
             textvariable=self.maze_choice,
-            values=tuple(MAZE_FILES),
+            values=tuple(self.maze_files),
             state="readonly",
-            width=9,
+            width=30,
         )
         self.maze_selector.pack(side="left", padx=(6, 12))
         self.maze_selector.bind("<<ComboboxSelected>>", self.change_maze)
@@ -211,15 +183,27 @@ class MazeApp:
             anchor="w",
         )
         self.status.pack(fill="x", padx=16, pady=(0, 16))
+        self.search_status = tk.Label(root, anchor="w")
+        self.search_status.pack(fill="x", padx=16, pady=(0, 12))
         self.load_selected_maze()
 
     def load_selected_maze(self):
-        maze_file = Path(__file__).with_name(
-            MAZE_FILES[self.maze_choice.get()]
-        )
+        maze_file = self.maze_files[self.maze_choice.get()]
         self.maze, self.start, self.finish = load_maze(maze_file)
+        search_started = time.perf_counter()
         self.visited_order, _ = find_path(self.maze, self.start, self.finish)
-        self.paths = find_all_paths(self.maze, self.start, self.finish)
+        bfs_seconds = time.perf_counter() - search_started
+        search_started = time.perf_counter()
+        self.paths = find_paths(self.maze, count=4)
+        route_search_seconds = time.perf_counter() - search_started
+        self.search_status.config(
+            text=(
+                f"BFS: {bfs_seconds * 1000:.3f} ms  |  "
+                f"{len(self.paths)} ceļu meklēšana "
+                f"(BFS; alternatīvas ar Yen): "
+                f"{route_search_seconds * 1000:.3f} ms"
+            )
+        )
         self.shortest_length = len(self.paths[0]) - 1
         self.longest_length = len(self.paths[-1]) - 1
         self.animation_batch_size = (
@@ -439,8 +423,22 @@ class MazeApp:
 
 
 def main():
+    maze_files = discover_maze_files()
+    initial_maze = "maze_15x25.txt" if "maze_15x25.txt" in maze_files else next(
+        iter(maze_files), None
+    )
+    if initial_maze is None:
+        root = tk.Tk()
+        root.withdraw()
+        messagebox.showerror(
+            "Labirinta kļūda",
+            "Maze mapē nav atrasts neviens derīgs .txt labirints.",
+            parent=root,
+        )
+        root.destroy()
+        return
     root = tk.Tk()
-    MazeApp(root)
+    MazeApp(root, maze_files, initial_maze)
     root.mainloop()
 
 

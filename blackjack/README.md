@@ -20,6 +20,20 @@ Uzvar bots ar lielāko žetonu skaitu pēc norādītā partiju skaita.
 Ja bots neatbild 0,5 sekundēs, turnīrs to vairs negaida, ieraksta kļūdu notikumos un
 piemēro minimālo likmi vai `STAND`.
 
+## Ātrais turnīrs terminālī
+
+`tournament_cli.py` izspēlē turnīru bez loga un pauzēm pēc tiem pašiem noteikumiem (izmanto `tournament.py`
+spēles kodu). Ik pēc 2 sekundēm izdrukā partijas numuru un līderus, uzreiz paziņo par izstāšanos un botu kļūdām.
+Beigās tabula ar žetoniem, kļūdām un lēnākā izsaukuma laiku.
+
+```bash
+python tournament_cli.py                   # 1 turnīrs, 100 partijas
+python tournament_cli.py --turniri 20      # 20 turnīri: uzvaras, vidējie žetoni, vidējā vieta
+python tournament_cli.py --seed 1          # atkārtojams rezultāts
+python tournament_cli.py --lidz-pedejam    # spēlē, līdz paliek viens bots
+python tournament_cli.py --help            # visi iestatījumi
+```
+
 ## Kur to izmanto praksē
 
 Lēmumi nenoteiktībā: varbūtības, sagaidāmā vērtība, Montekarlo simulācija, likmes lielums.

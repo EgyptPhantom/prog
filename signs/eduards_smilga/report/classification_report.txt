@@ -1,0 +1,49 @@
+                                          precision    recall  f1-score   support
+
+                                 20 km/h     1.0000    1.0000    1.0000        60
+                                 30 km/h     0.9931    1.0000    0.9965       720
+                                 50 km/h     1.0000    0.9933    0.9967       750
+                                 60 km/h     0.9977    0.9778    0.9877       450
+                                 70 km/h     1.0000    0.9970    0.9985       660
+                                 80 km/h     0.9844    1.0000    0.9921       630
+                          80 km/h beigas     1.0000    0.9867    0.9933       150
+                                100 km/h     1.0000    0.9911    0.9955       450
+                                120 km/h     0.9912    0.9956    0.9933       450
+                        Apdzīt aizliegts     0.9979    0.9979    0.9979       480
+            Apdzīt aizliegts kravas auto     0.9970    0.9985    0.9977       660
+        Krustojums ar mazāk svarīgu ceļu     0.9905    0.9952    0.9929       420
+                          Galvenais ceļš     0.9971    0.9855    0.9913       690
+                             Dodiet ceļu     0.9986    0.9972    0.9979       720
+                                    STOP     1.0000    1.0000    1.0000       270
+                        Braukt aizliegts     0.9633    1.0000    0.9813       210
+                   Kravas auto aizliegts     1.0000    1.0000    1.0000       150
+                      Iebraukt aizliegts     1.0000    0.9972    0.9986       360
+                          Citas briesmas     0.9893    0.9513    0.9699       390
+           Bīstams pagrieziens pa kreisi     1.0000    1.0000    1.0000        60
+             Bīstams pagrieziens pa labi     0.8824    1.0000    0.9375        90
+                     Bīstami pagriezieni     0.9890    1.0000    0.9945        90
+                          Nelīdzens ceļš     1.0000    0.9000    0.9474       120
+                            Slidens ceļš     0.9036    1.0000    0.9494       150
+                Ceļš sašaurinās no labās     1.0000    0.9111    0.9535        90
+                              Ceļa darbi     0.9716    0.9979    0.9846       480
+                               Luksofors     0.9524    1.0000    0.9756       180
+                                  Gājēji     0.9091    1.0000    0.9524        60
+                                   Bērni     0.9801    0.9867    0.9834       150
+                           Velosipēdisti     0.9677    1.0000    0.9836        90
+                     Sniegs / apledojums     0.9840    0.8200    0.8945       150
+                      Savvaļas dzīvnieki     1.0000    0.9926    0.9963       270
+                Visu ierobežojumu beigas     1.0000    1.0000    1.0000        60
+                                 Pa labi     0.9952    0.9952    0.9952       210
+                               Pa kreisi     0.9836    1.0000    0.9917       120
+                                  Taisni     1.0000    0.9923    0.9961       390
+                      Taisni vai pa labi     0.9836    1.0000    0.9917       120
+                    Taisni vai pa kreisi     0.9524    1.0000    0.9756        60
+                        Apbraukt pa labi     0.9971    0.9986    0.9978       690
+                      Apbraukt pa kreisi     1.0000    0.9889    0.9944        90
+                        Apļveida kustība     0.9778    0.9778    0.9778        90
+            Apdzīšanas aizlieguma beigas     1.0000    1.0000    1.0000        60
+Apdzīšanas aizlieguma beigas kravas auto     0.9890    1.0000    0.9945        90
+
+                                accuracy                         0.9904     12630
+                               macro avg     0.9842    0.9866    0.9849     12630
+                            weighted avg     0.9908    0.9904    0.9904     12630

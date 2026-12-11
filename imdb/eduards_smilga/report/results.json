@@ -1,0 +1,415 @@
+{
+  "seed": 42,
+  "split": {
+    "fit": 20000,
+    "validation": 5000,
+    "test": 25000
+  },
+  "selected": {
+    "name": "NB-TF-IDF · C=8",
+    "ngram": 2,
+    "features": null,
+    "df": 2,
+    "stop": "bez",
+    "classifier": "LR",
+    "sublinear": true,
+    "C": 8,
+    "nb_weight": true
+  },
+  "tuned": {
+    "name": "NB-TF-IDF · C=8",
+    "ngram": 2,
+    "features": null,
+    "df": 2,
+    "stop": "bez",
+    "classifier": "LR",
+    "sublinear": true,
+    "C": 8,
+    "nb_weight": true
+  },
+  "validation": [
+    {
+      "config": {
+        "name": "Baseline",
+        "ngram": 1,
+        "features": null,
+        "df": 1,
+        "stop": "bez",
+        "classifier": "LR",
+        "sublinear": false,
+        "C": 1.0,
+        "nb_weight": false
+      },
+      "seconds": 1.625,
+      "accuracy": 0.8894,
+      "f1": 0.8906033630069239
+    },
+    {
+      "config": {
+        "name": "+Bigrammas",
+        "ngram": 2,
+        "features": null,
+        "df": 1,
+        "stop": "bez",
+        "classifier": "LR",
+        "sublinear": false,
+        "C": 1.0,
+        "nb_weight": false
+      },
+      "seconds": 6.252,
+      "accuracy": 0.8882,
+      "f1": 0.8895911514912107
+    },
+    {
+      "config": {
+        "name": "5k · df1",
+        "ngram": 2,
+        "features": 5000,
+        "df": 1,
+        "stop": "bez",
+        "classifier": "LR",
+        "sublinear": false,
+        "C": 1.0,
+        "nb_weight": false
+      },
+      "seconds": 5.625,
+      "accuracy": 0.8872,
+      "f1": 0.8884493670886076
+    },
+    {
+      "config": {
+        "name": "5k · df5",
+        "ngram": 2,
+        "features": 5000,
+        "df": 5,
+        "stop": "bez",
+        "classifier": "LR",
+        "sublinear": false,
+        "C": 1.0,
+        "nb_weight": false
+      },
+      "seconds": 5.173,
+      "accuracy": 0.8874,
+      "f1": 0.8886251236399605
+    },
+    {
+      "config": {
+        "name": "20k · df1",
+        "ngram": 2,
+        "features": 20000,
+        "df": 1,
+        "stop": "bez",
+        "classifier": "LR",
+        "sublinear": false,
+        "C": 1.0,
+        "nb_weight": false
+      },
+      "seconds": 5.198,
+      "accuracy": 0.8964,
+      "f1": 0.8970178926441352
+    },
+    {
+      "config": {
+        "name": "20k · df5",
+        "ngram": 2,
+        "features": 20000,
+        "df": 5,
+        "stop": "bez",
+        "classifier": "LR",
+        "sublinear": false,
+        "C": 1.0,
+        "nb_weight": false
+      },
+      "seconds": 5.033,
+      "accuracy": 0.8964,
+      "f1": 0.8970997218911403
+    },
+    {
+      "config": {
+        "name": "50k · df1",
+        "ngram": 2,
+        "features": 50000,
+        "df": 1,
+        "stop": "bez",
+        "classifier": "LR",
+        "sublinear": false,
+        "C": 1.0,
+        "nb_weight": false
+      },
+      "seconds": 5.089,
+      "accuracy": 0.898,
+      "f1": 0.8989698890649762
+    },
+    {
+      "config": {
+        "name": "50k · df5",
+        "ngram": 2,
+        "features": 50000,
+        "df": 5,
+        "stop": "bez",
+        "classifier": "LR",
+        "sublinear": false,
+        "C": 1.0,
+        "nb_weight": false
+      },
+      "seconds": 5.177,
+      "accuracy": 0.8982,
+      "f1": 0.8991879580114874
+    },
+    {
+      "config": {
+        "name": "Stop · English",
+        "ngram": 2,
+        "features": 50000,
+        "df": 1,
+        "stop": "english",
+        "classifier": "LR",
+        "sublinear": false,
+        "C": 1.0,
+        "nb_weight": false
+      },
+      "seconds": 4.096,
+      "accuracy": 0.8952,
+      "f1": 0.8970125786163522
+    },
+    {
+      "config": {
+        "name": "Stop · ar noliegumiem",
+        "ngram": 2,
+        "features": 50000,
+        "df": 1,
+        "stop": "saglabāt",
+        "classifier": "LR",
+        "sublinear": false,
+        "C": 1.0,
+        "nb_weight": false
+      },
+      "seconds": 4.157,
+      "accuracy": 0.8956,
+      "f1": 0.8970007892659826
+    },
+    {
+      "config": {
+        "name": "MultinomialNB",
+        "ngram": 2,
+        "features": 50000,
+        "df": 1,
+        "stop": "bez",
+        "classifier": "NB",
+        "sublinear": false,
+        "C": 1.0,
+        "nb_weight": false
+      },
+      "seconds": 4.706,
+      "accuracy": 0.8754,
+      "f1": 0.8739631802549059
+    },
+    {
+      "config": {
+        "name": "LinearSVC",
+        "ngram": 2,
+        "features": 50000,
+        "df": 1,
+        "stop": "bez",
+        "classifier": "SVC",
+        "sublinear": false,
+        "C": 1.0,
+        "nb_weight": false
+      },
+      "seconds": 4.966,
+      "accuracy": 0.9066,
+      "f1": 0.9068050289363401
+    },
+    {
+      "config": {
+        "name": "TF-IDF · C=0.5",
+        "ngram": 2,
+        "features": null,
+        "df": 2,
+        "stop": "bez",
+        "classifier": "LR",
+        "sublinear": true,
+        "C": 0.5,
+        "nb_weight": false
+      },
+      "seconds": 4.02,
+      "accuracy": 0.8876,
+      "f1": 0.8887128712871287
+    },
+    {
+      "config": {
+        "name": "NB-TF-IDF · C=0.5",
+        "ngram": 2,
+        "features": null,
+        "df": 2,
+        "stop": "bez",
+        "classifier": "LR",
+        "sublinear": true,
+        "C": 0.5,
+        "nb_weight": true
+      },
+      "seconds": 3.967,
+      "accuracy": 0.89,
+      "f1": 0.8945552147239264
+    },
+    {
+      "config": {
+        "name": "TF-IDF · C=2",
+        "ngram": 2,
+        "features": null,
+        "df": 2,
+        "stop": "bez",
+        "classifier": "LR",
+        "sublinear": true,
+        "C": 2,
+        "nb_weight": false
+      },
+      "seconds": 4.041,
+      "accuracy": 0.9018,
+      "f1": 0.9024050884516001
+    },
+    {
+      "config": {
+        "name": "NB-TF-IDF · C=2",
+        "ngram": 2,
+        "features": null,
+        "df": 2,
+        "stop": "bez",
+        "classifier": "LR",
+        "sublinear": true,
+        "C": 2,
+        "nb_weight": true
+      },
+      "seconds": 4.061,
+      "accuracy": 0.9058,
+      "f1": 0.9080257762155829
+    },
+    {
+      "config": {
+        "name": "TF-IDF · C=8",
+        "ngram": 2,
+        "features": null,
+        "df": 2,
+        "stop": "bez",
+        "classifier": "LR",
+        "sublinear": true,
+        "C": 8,
+        "nb_weight": false
+      },
+      "seconds": 4.25,
+      "accuracy": 0.9086,
+      "f1": 0.9090185148317739
+    },
+    {
+      "config": {
+        "name": "NB-TF-IDF · C=8",
+        "ngram": 2,
+        "features": null,
+        "df": 2,
+        "stop": "bez",
+        "classifier": "LR",
+        "sublinear": true,
+        "C": 8,
+        "nb_weight": true
+      },
+      "seconds": 4.169,
+      "accuracy": 0.91,
+      "f1": 0.9113824340291453
+    }
+  ],
+  "test": {
+    "baseline": {
+      "accuracy": 0.88404,
+      "f1": 0.8838681248247406,
+      "seconds": 2.436
+    },
+    "tuned": {
+      "accuracy": 0.909,
+      "f1": 0.9094599434870856,
+      "seconds": 7.268
+    },
+    "selected": {
+      "accuracy": 0.909,
+      "f1": 0.9094599434870856,
+      "seconds": 7.268
+    }
+  },
+  "errors": [
+    {
+      "index": 18147,
+      "actual": "Pozitīva",
+      "predicted": "Negatīva",
+      "confidence": 0.9986905308718672,
+      "excerpt": "However, there is a fine line between plain awful and absolutely hilarious and believe me this film is the latter.",
+      "explanation": "Autors piekrīt, ka tēlojums un sižets ir slikti, bet tieši tāpēc filma viņu uzjautrina. Vairākkārtējās negatīvās frāzes aizēno secinājumu, ka skatīties bija vērts.",
+      "evidence": [
+        "awful",
+        "is awful",
+        "no plot",
+        "avoid at"
+      ]
+    },
+    {
+      "index": 12061,
+      "actual": "Negatīva",
+      "predicted": "Pozitīva",
+      "confidence": 0.9971721867388202,
+      "excerpt": "I give it 9.5/10. Rent it today!",
+      "explanation": "Atsauksmē ir gan tiešas uzslavas aktieriem, gan vērtējums 9,5/10. Tie saskan ar modeļa pozitīvo prognozi. Iespējama neatbilstība starp tekstu un datu kopas negatīvo etiķeti. Tās izcelsmi no teksta vien noteikt nevar.",
+      "evidence": [
+        "is brilliant",
+        "is great",
+        "times since",
+        "today"
+      ]
+    },
+    {
+      "index": 7109,
+      "actual": "Negatīva",
+      "predicted": "Pozitīva",
+      "confidence": 0.9962181079233197,
+      "excerpt": "The cinematography is excellent too, probably the best ever. This movie was great; and I have the brain capacity of an earth worm.",
+      "explanation": "Noslēguma pašizsmiekls maina iepriekšējo pārspīlēto uzslavu nozīmi. Vārdu un bigrammu modelis saskaita uzslavas, taču nesasaista tās ar ironisko pēdējo teikumu.",
+      "evidence": [
+        "excellent",
+        "is great",
+        "is excellent",
+        "great"
+      ]
+    }
+  ],
+  "matrix": [
+    [
+      11299,
+      1201
+    ],
+    [
+      1074,
+      11426
+    ]
+  ],
+  "roc_auc": 0.9682657535999999,
+  "average_precision": 0.9665332760823762,
+  "length_groups": [
+    {
+      "range": "0–99",
+      "count": 3144,
+      "accuracy": 0.9134860050890585
+    },
+    {
+      "range": "100–199",
+      "count": 11748,
+      "accuracy": 0.9114742934967655
+    },
+    {
+      "range": "200–399",
+      "count": 7000,
+      "accuracy": 0.9048571428571428
+    },
+    {
+      "range": "400+",
+      "count": 3108,
+      "accuracy": 0.9044401544401545
+    }
+  ]
+}

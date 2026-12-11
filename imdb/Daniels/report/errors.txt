@@ -1,0 +1,17 @@
+## Kļūda 1: indekss 6245
+Patiesā klase: negatīva; prognoze: pozitīva; pārliecība: 99.7%.
+Iespējamais iemesls: Atsauksmē ir daudz slavējošu frāžu, bet ieteikums ir ierobežots un ar nosacījumiem; beigās tā norāda tikai uz lētu nomu konkrēta žanra cienītājiem. Vārdu modelis var pārvērtēt uzslavas un nepietiekami uztvert šo jaukto kopējo vērtējumu.
+Īss atsauksmes fragments (līdz 20 vārdiem):
+mickey rourke hunts diane lane in elmore leonard's killshot it is not like mickey rourke ever really disappeared. he has
+
+## Kļūda 2: indekss 12061
+Patiesā klase: negatīva; prognoze: pozitīva; pārliecība: 99.6%.
+Iespējamais iemesls: Iespējama datu marķējuma nesakritība: teksts filmu sauc par ģeniālu, slavē aktierus un dod tai 9.5/10, bet testa kopa to marķē kā negatīvu. Modelis, visticamāk, uztvēra atsauksmes tekstu pareizāk nekā etiķeti.
+Īss atsauksmes fragments (līdz 20 vārdiem):
+this movie was pure genius. john waters is brilliant. it is hilarious and i am not sick of it even
+
+## Kļūda 3: indekss 4118
+Patiesā klase: negatīva; prognoze: pozitīva; pārliecība: 99.6%.
+Iespējamais iemesls: Iespējama datu marķējuma nesakritība: atsauksmes tekstā ir vairākas spēcīgas uzslavas (piem., ‘best’, ‘great’, ‘masterpiece’), bet testa etiķete ir negatīva. Modeļa pozitīvā prognoze atbilst burtiskajam tekstam; šis piemērs var būt kļūdaini marķēts.
+Īss atsauksmes fragments (līdz 20 vārdiem):
+this is definitely one of the best kung fu movies in the history of cinema. the screenplay is really well

@@ -1,0 +1,14 @@
+{
+  "name": "+ ROI",
+  "architecture": "improved",
+  "augment": true,
+  "roi": true,
+  "seed": 42,
+  "size": 32,
+  "best_epoch": 22,
+  "epochs": 22,
+  "val_loss": 0.05581632689650184,
+  "val_accuracy": 0.9839080459770115,
+  "val_macro_f1": 0.9730441902681155,
+  "seconds": 160.76
+}

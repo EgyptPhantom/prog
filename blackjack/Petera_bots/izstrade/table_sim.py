@@ -56,7 +56,7 @@ class Generic:
 
 def make_field(record_mine=True):
     pauls = load(BJ / "Pauls" / "bot.py", "pauls_bot")
-    yolo = load(BJ / "test_bot" / "bot.py", "yolo_bot")
+    yolo = load(BJ / "test_neveiklais" / "bot.py", "yolo_bot")
     mine = load(BJ / "Petera_bots" / "bot.py", "mine_bot")
     basic_mod = load(BJ / "Petera_bots" / "bot.py", "basic_bot")  # separate state
     field = [("Pauls", pauls), ("Petera_bots", mine), ("YOLO", yolo),

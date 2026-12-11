@@ -1,0 +1,35 @@
+{
+  "winner": "augmentation",
+  "best_epoch": 8,
+  "validation_accuracy": 0.9568326947637292,
+  "test_accuracy": 0.94972288202692,
+  "test_macro_f1": 0.9264211152711357,
+  "test_count": 12630,
+  "top_confusions": [
+    {
+      "count": 70,
+      "true": "100 km/h",
+      "predicted": "120 km/h"
+    },
+    {
+      "count": 32,
+      "true": "50 km/h",
+      "predicted": "30 km/h"
+    },
+    {
+      "count": 28,
+      "true": "Bīstami pagriezieni",
+      "predicted": "Krustojums ar mazāk svarīgu ceļu"
+    },
+    {
+      "count": 24,
+      "true": "Sniegs / apledojums",
+      "predicted": "Slidens ceļš"
+    },
+    {
+      "count": 24,
+      "true": "Sniegs / apledojums",
+      "predicted": "Bīstams pagrieziens pa labi"
+    }
+  ]
+}

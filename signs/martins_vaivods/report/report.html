@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTSRB — Martins Vaivods</title>
+<style>
+body { font-family: sans-serif; max-width: 1050px; margin: auto; padding: 1.2rem; }
+table { border-collapse: collapse; } th, td { border: 1px solid #999; padding: .4rem .7rem; }
+img { max-width: 100%; height: auto; } section { margin: 2rem 0; }
+</style>
+</head>
+<body>
+<h1>GTSRB ceļa zīmju atpazīšana — Martins Vaivods</h1>
+<p>Labākais modelis: <b>+ Augmentācija un klašu svari</b>. Testa accuracy:
+<b>97.89%</b>; macro F1: <b>0.9743</b>.</p>
+<h2>Satura rādītājs</h2><ol><li><a href="#figure-1">1. att. Treniņa klašu lielumi</a></li><li><a href="#figure-2">2. att. Piemērs no katras klases</a></li><li><a href="#figure-3">3. att. Treniņa un validācijas līknes</a></li><li><a href="#figure-4">4. att. Testa zīmju minēšanas režģis</a></li><li><a href="#figure-5">5. att. Testa kļūdu matrica</a></li><li><a href="#figure-6">6. att. Pirmā konvolūcijas slāņa filtri</a></li><li><a href="#figure-7">7. att. Pārliecinošākās kļūdas</a></li></ol>
+<h2>Eksperimenti (izvēle pēc validācijas kopas)</h2>
+<table><thead><tr><th>Eksperiments</th><th>Labākā val. accuracy</th>
+<th>Labākā epoha</th></tr></thead><tbody><tr><td>Bāzes CNN</td><td>93.23%</td><td>11</td></tr><tr><td>+ Roi izgriešana</td><td>95.75%</td><td>11</td></tr><tr><td>+ BatchNorm</td><td>98.01%</td><td>9</td></tr><tr><td>+ Dropout</td><td>97.97%</td><td>11</td></tr><tr><td>+ Augmentācija un klašu svari</td><td>98.05%</td><td>9</td></tr></tbody></table>
+<p>Testa kopa izmantota tikai šīs atskaites gala vērtējumam.</p>
+<section id="figure-1"><h2>1. att. Treniņa klašu lielumi</h2><img src="class_sizes.png" alt="Treniņa klašu lielumi"><p>Treniņa kopā vienā klasē ir no 210 līdz 2250 attēliem. Skat. 1. att.; klašu nevienmērība pamato macro F1 lietošanu.</p></section><section id="figure-2"><h2>2. att. Piemērs no katras klases</h2><img src="class_examples.png" alt="Piemērs no katras klases"><p>Skat. 2. att.; dažādas zīmes atšķiras pēc formas, krāsas un detaļu izmēra.</p></section><section id="figure-3"><h2>3. att. Treniņa un validācijas līknes</h2><img src="training_curves.png" alt="Treniņa un validācijas līknes"><p>Skat. 3. att. Validācijas loss minimums ir 12. epohā. Pēc tās pārbaudi, vai validācijas loss aug, kamēr treniņa loss krītas; šī līkne var norādīt uz pārmācīšanos. Minimuma epohā accuracy bija 98.1% treniņā un 97.9% validācijā.</p></section><section id="figure-4"><h2>4. att. Testa zīmju minēšanas režģis</h2><img src="prediction_grid.png" alt="Testa zīmju minēšanas režģis"><p>Skat. 4. att.; režģī iekļauti tumši un mazāk asi attēli, kā arī nejauši paraugi. Divi nejauši paraugi ir pagriezti vizualizācijai; šīs transformācijas nav iekļautas testa metrikās. Zaļš rāmis nozīmē pareizu minējumu, sarkans — kļūdu.</p></section><section id="figure-5"><h2>5. att. Testa kļūdu matrica</h2><img src="confusion_matrix.png" alt="Testa kļūdu matrica"><p>Skat. 5. att. Biežākie sajaukto klašu pāri: 100 km/h → 120 km/h (21 att.); 120 km/h → 80 km/h (20 att.); 80 km/h → 50 km/h (20 att.); Galvenais ceļš → Citas briesmas (18 att.); Apdzīšanas aizlieguma beigas → Apdzīt aizliegts (16 att.)</p></section><section id="figure-6"><h2>6. att. Pirmā konvolūcijas slāņa filtri</h2><img src="feature_maps.png" alt="Pirmā konvolūcijas slāņa filtri"><p>Skat. 6. att.; feature maps parāda, kur pirmā slāņa filtri reaģē uz attēla rakstiem. Aktivāciju izskats pats par sevi nenosaka filtra semantiku.</p></section><section id="figure-7"><h2>7. att. Pārliecinošākās kļūdas</h2><img src="worst_errors.png" alt="Pārliecinošākās kļūdas"><p>Skat. 7. att. Iespējamie skaidrojumi ir hipotēzes, kas jāpārbauda, apskatot katru attēlu.</p></section>
+<h2>Kļūdu analīze</h2><ol><li><code>Test/11616.png</code>: īstā — Apbraukt pa labi, minējums — Taisni vai pa kreisi (100.0%). Abas zīmes norāda braukšanas virzienu; bultu atšķirība var būt grūti saskatāma.</li><li><code>Test/02494.png</code>: īstā — 50 km/h, minējums — 30 km/h (99.8%). Abām zīmēm ir līdzīga apļveida forma; mazā attēlā atšķirīgie cipari var saplūst.</li><li><code>Test/07330.png</code>: īstā — 100 km/h, minējums — 120 km/h (99.8%). Abām zīmēm ir līdzīga apļveida forma; mazā attēlā atšķirīgie cipari var saplūst.</li></ol>
+</body>
+</html>

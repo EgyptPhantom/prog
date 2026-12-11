@@ -7,6 +7,7 @@ __pycache__/
 *.csv
 *.gz
 data/
+.venv/
 
 # Uztrenēti neironu tīklu svari
 *.pt

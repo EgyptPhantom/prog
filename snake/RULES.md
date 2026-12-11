@@ -22,7 +22,9 @@ Aģents saņem `view` ar laukiem `height`, `width`, `walls`, `snake` (galva pirm
 
 ### Kartes
 
-Kartes ir mapē `maps/`: `karte_1` bez iekšējām sienām, `karte_2` ar vienu sienu, `karte_3` ar vairākām.
+Kartes ir mapē `maps/`: `karte_1` bez iekšējām sienām, `karte_2` ar vienu sienu, `karte_3` ar vairākām,
+`karte_4` — četras istabas ar durvīm, `karte_5` — serpentīns ar trim koridoriem. `karte_4` un `karte_5` ir papildu
+kartes treniņam un spēlei; turnīrā tās netiek izmantotas.
 Teksta failā `#` ir siena, `.` — brīva šūna, `S` — čūskas galvas sākums (čūska skatās pa labi, un pa kreisi no `S`
 vajag 2 brīvas šūnas). Katrs izveido arī **vienu savu karti**.
 

@@ -1,0 +1,120 @@
+{
+  "experiment": "class_weights",
+  "epoch": 13,
+  "val_accuracy": 0.9946360153256705,
+  "test_accuracy": 0.990577988915281,
+  "test_macro_f1": 0.9834025515268365,
+  "test_errors": 119,
+  "test_images": 12630,
+  "overfit_epoch": 13,
+  "most_confused": [
+    {
+      "true": "Sniegs / apledojums",
+      "pred": "Velosipēdisti",
+      "count": 20
+    },
+    {
+      "true": "Bīstami pagriezieni",
+      "pred": "Krustojums ar mazāk svarīgu ceļu",
+      "count": 18
+    },
+    {
+      "true": "Galvenais ceļš",
+      "pred": "Braukt aizliegts",
+      "count": 16
+    },
+    {
+      "true": "60 km/h",
+      "pred": "80 km/h",
+      "count": 7
+    },
+    {
+      "true": "Apdzīšanas aizlieguma beigas",
+      "pred": "Apdzīt aizliegts",
+      "count": 5
+    },
+    {
+      "true": "Galvenais ceļš",
+      "pred": "Visu ierobežojumu beigas",
+      "count": 4
+    },
+    {
+      "true": "Krustojums ar mazāk svarīgu ceļu",
+      "pred": "Gājēji",
+      "count": 4
+    },
+    {
+      "true": "Nelīdzens ceļš",
+      "pred": "Ceļa darbi",
+      "count": 4
+    }
+  ],
+  "worst_errors": [
+    {
+      "path": "Test/07330.png",
+      "true": "100 km/h",
+      "pred": "120 km/h",
+      "confidence": 0.9999805688858032,
+      "size": "39×40",
+      "reason": "Abas zīmes ir ātruma ierobežojums (sarkans aplis ar cipariem) — atšķiras tikai iekšējais simbols."
+    },
+    {
+      "path": "Test/11756.png",
+      "true": "Galvenais ceļš",
+      "pred": "Braukt aizliegts",
+      "confidence": 0.9999501705169678,
+      "size": "28×29",
+      "reason": "Attēls ir ļoti mazs (28×29 px), detaļas saplūst; attēls ir pārgaismots — krāsas (piem., dzeltenais centrs) izbalējušas līdz baltam."
+    },
+    {
+      "path": "Test/02494.png",
+      "true": "50 km/h",
+      "pred": "30 km/h",
+      "confidence": 0.9999451637268066,
+      "size": "42×48",
+      "reason": "Attēls ir izplūdis; abas zīmes ir ātruma ierobežojums (sarkans aplis ar cipariem) — atšķiras tikai iekšējais simbols."
+    }
+  ],
+  "filters": [
+    [
+      16,
+      "vertikālas malas",
+      0.42298557484317695
+    ],
+    [
+      24,
+      "vertikālas malas",
+      0.1330584407157761
+    ],
+    [
+      2,
+      "sarkanā krāsa",
+      0.36055590595995685
+    ],
+    [
+      29,
+      "tumšas vietas (piem., cipari)",
+      0.3311527589568447
+    ],
+    [
+      11,
+      "zilā krāsa",
+      0.452786482382837
+    ],
+    [
+      7,
+      "gaišas vietas",
+      0.26687939214519263
+    ],
+    [
+      22,
+      "gaišas vietas",
+      0.32657816020931146
+    ],
+    [
+      14,
+      "gaišas vietas",
+      0.1923462351751677
+    ]
+  ]
+}

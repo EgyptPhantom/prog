@@ -35,7 +35,7 @@ SYM = {"_": EMPTY, "X": BX, "O": BO}
 CH = {BX: "X", BO: "O"}
 DIRS = (1, W, W + 1, W - 1)
 
-TIME_LIMIT = 0.80                      # sekundes vienam gājienam (noteikumos max 1.0)
+TIME_LIMIT = 0.40                      # rezerve vērtēšanas kritērijam zem 0.5 s
 
 # Figūru līmeņi (ko izveido akmens, ielikts šajā rūtiņā)
 NONE, TWO_C, TWO_O, THREE_C, THREE_O, FOUR_C, FOUR_O, FIVE = range(8)
@@ -942,13 +942,13 @@ def swap2_respond(board):
                     else {"action": book["action"]}
     except Exception:
         pass
-    v = _value_for_o(board, 0.80)
+    v = _value_for_o(board, TIME_LIMIT)
     return {"action": "TAKE_O"} if v >= COLOR_BIAS else {"action": "TAKE_X"}
 
 
 def swap2_final_choice(board):
     """Swap2 3. solis (pēc PLACE_TWO): izvēlamies simbolu."""
-    v = _value_for_o(board, 0.80)
+    v = _value_for_o(board, TIME_LIMIT)
     return "O" if v >= COLOR_BIAS else "X"
 
 

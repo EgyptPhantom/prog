@@ -1,0 +1,129 @@
+{
+ "model": "7. 48x48 attēli",
+ "test_accuracy": 0.9904988123515439,
+ "test_macro_f1": 0.9889037256259575,
+ "errors": 120,
+ "n_test": 12630,
+ "confused_pairs": [
+  {
+   "a": "80 km/h",
+   "b": "120 km/h",
+   "total": 21,
+   "a_as_b": 0,
+   "b_as_a": 21
+  },
+  {
+   "a": "60 km/h",
+   "b": "80 km/h",
+   "total": 14,
+   "a_as_b": 13,
+   "b_as_a": 1
+  },
+  {
+   "a": "Nelīdzens ceļš",
+   "b": "Ceļa darbi",
+   "total": 8,
+   "a_as_b": 8,
+   "b_as_a": 0
+  },
+  {
+   "a": "Slidens ceļš",
+   "b": "Sniegs / apledojums",
+   "total": 5,
+   "a_as_b": 0,
+   "b_as_a": 5
+  },
+  {
+   "a": "Galvenais ceļš",
+   "b": "Braukt aizliegts",
+   "total": 5,
+   "a_as_b": 5,
+   "b_as_a": 0
+  }
+ ],
+ "worst_classes": [
+  {
+   "cls": "Nelīdzens ceļš",
+   "f1": 0.9568965517241379,
+   "train": 390
+  },
+  {
+   "cls": "Sniegs / apledojums",
+   "f1": 0.9619377162629758,
+   "train": 450
+  },
+  {
+   "cls": "80 km/h",
+   "f1": 0.9657853810264385,
+   "train": 1860
+  },
+  {
+   "cls": "Bīstami pagriezieni",
+   "f1": 0.967032967032967,
+   "train": 330
+  },
+  {
+   "cls": "Apļveida kustība",
+   "f1": 0.9723756906077348,
+   "train": 360
+  }
+ ],
+ "worst_errors": [
+  {
+   "index": 2054,
+   "path": "Test/02054.png",
+   "true": 18,
+   "pred": 26,
+   "conf": 0.9999126195907593,
+   "reasons": [
+    "mazs attēls (30x30 px)",
+    "abas zīmes ir brīdinājuma trijstūri"
+   ],
+   "true_name": "Citas briesmas",
+   "pred_name": "Luksofors"
+  },
+  {
+   "index": 2076,
+   "path": "Test/02076.png",
+   "true": 33,
+   "pred": 36,
+   "conf": 0.9997636675834656,
+   "reasons": [
+    "mazs attēls (34x32 px)",
+    "abas zīmes ir zilas rīkojuma zīmes (bultas)"
+   ],
+   "true_name": "Pa labi",
+   "pred_name": "Taisni vai pa labi"
+  },
+  {
+   "index": 2494,
+   "path": "Test/02494.png",
+   "true": 2,
+   "pred": 1,
+   "conf": 0.9985937476158142,
+   "reasons": [
+    "zīme redzama slīpi",
+    "abas zīmes ir ātruma ierobežojumi (sarkans aplis ar cipariem)"
+   ],
+   "true_name": "50 km/h",
+   "pred_name": "30 km/h"
+  }
+ ],
+ "error_rates": {
+  "visi": 0.009501187648456057,
+  "tumsie": 0.023752969121140142,
+  "izpludusie": 0.022961203483768806,
+  "mazie": 0.018606024808033077
+ },
+ "feature_map_image": "Test/00093.png",
+ "feature_filters": [
+  26,
+  16,
+  17,
+  11,
+  28,
+  19,
+  24,
+  2
+ ]
+}

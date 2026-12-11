@@ -1,0 +1,69 @@
+{
+ "model": "E3",
+ "test_accuracy": 0.9802850356294537,
+ "test_macro_f1": 0.9631375360556261,
+ "confused_pairs": [
+  [
+   "Gājēji",
+   "Ceļa darbi",
+   30
+  ],
+  [
+   "Sniegs / apledojums",
+   "Slidens ceļš",
+   29
+  ],
+  [
+   "Krustojums ar mazāk svarīgu ceļu",
+   "Bīstami pagriezieni",
+   21
+  ],
+  [
+   "Bīstami pagriezieni",
+   "Galvenais ceļš",
+   19
+  ],
+  [
+   "Apdzīšanas aizlieguma beigas kravas auto",
+   "Apdzīšanas aizlieguma beigas",
+   13
+  ],
+  [
+   "Nelīdzens ceļš",
+   "Ceļa darbi",
+   12
+  ]
+ ],
+ "errors": [
+  {
+   "index": 2494,
+   "path": "Test/02494.png",
+   "true": "50 km/h",
+   "pred": "30 km/h",
+   "conf": 0.9999779462814331,
+   "size": 42
+  },
+  {
+   "index": 2847,
+   "path": "Test/02847.png",
+   "true": "Gājēji",
+   "pred": "Ceļa darbi",
+   "conf": 0.9999338388442993,
+   "size": 258
+  },
+  {
+   "index": 11366,
+   "path": "Test/11366.png",
+   "true": "Gājēji",
+   "pred": "Ceļa darbi",
+   "conf": 0.999815046787262,
+   "size": 189
+  }
+ ],
+ "weakest_classes": [
+  "Gājēji (60%)",
+  "Bīstami pagriezieni (74%)",
+  "Sniegs / apledojums (87%)"
+ ],
+ "overfit_epoch": 13
+}

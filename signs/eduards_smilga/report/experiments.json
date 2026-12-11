@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Bāzes CNN",
+    "architecture": "baseline",
+    "augment": false,
+    "roi": false,
+    "seed": 42,
+    "size": 32,
+    "best_epoch": 7,
+    "epochs": 12,
+    "val_loss": 0.32487122595386336,
+    "val_accuracy": 0.9323116219667944,
+    "val_macro_f1": 0.8769748620927282,
+    "seconds": 31.76
+  },
+  {
+    "name": "BN + Dropout",
+    "architecture": "improved",
+    "augment": false,
+    "roi": false,
+    "seed": 42,
+    "size": 32,
+    "best_epoch": 15,
+    "epochs": 20,
+    "val_loss": 0.08983544048830619,
+    "val_accuracy": 0.9793103448275862,
+    "val_macro_f1": 0.9596524364983144,
+    "seconds": 111.92
+  },
+  {
+    "name": "+ augmentācija",
+    "architecture": "improved",
+    "augment": true,
+    "roi": false,
+    "seed": 42,
+    "size": 32,
+    "best_epoch": 20,
+    "epochs": 22,
+    "val_loss": 0.06844967273307791,
+    "val_accuracy": 0.9823754789272031,
+    "val_macro_f1": 0.9707380767282062,
+    "seconds": 142.68
+  },
+  {
+    "name": "+ ROI",
+    "architecture": "improved",
+    "augment": true,
+    "roi": true,
+    "seed": 42,
+    "size": 32,
+    "best_epoch": 22,
+    "epochs": 22,
+    "val_loss": 0.05581632689650184,
+    "val_accuracy": 0.9839080459770115,
+    "val_macro_f1": 0.9730441902681155,
+    "seconds": 160.76
+  }
+]
