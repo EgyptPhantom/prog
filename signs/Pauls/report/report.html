@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="lv">
+<head><meta charset="utf-8"><title>GTSRB ceļa zīmju atpazīšana</title>
+<style>
+body { max-width: 1100px; margin: auto; font-family: Arial, sans-serif; line-height: 1.45; color: #222; }
+h1, h2 { color: #203864; } nav a { display: block; margin: 4px 0; } img { max-width: 100%; border: 1px solid #ddd; }
+table { border-collapse: collapse; } th, td { border: 1px solid #bbb; padding: 6px 10px; }
+.metric { font-size: 1.2em; background: #eef3f8; padding: 12px; border-left: 5px solid #4472C4; }
+</style></head><body>
+<h1>Ceļa zīmju atpazīšanas atskaite</h1>
+<nav><b>Satura rādītājs</b>
+<a href="#1">1. Datu izpēte</a><a href="#2">2. Eksperimentu salīdzinājums</a>
+<a href="#3">3. Labākā modeļa treniņa līknes</a><a href="#4">4. Testa rezultāti</a>
+<a href="#5">5. Kļūdu matrica</a><a href="#6">6. Zīmju minēšanas režģis</a>
+<a href="#7">7. Lielākās kļūdas</a><a href="#8">8. Filtru redze</a>
+</nav>
+<p class="metric"><b>Gala testa accuracy:</b> 98.5273%<br>
+<b>Gala testa macro F1:</b> 0.9762<br><b>Izvēlētais modelis:</b> batchnorm_dropout</p>
+<h2 id="1">1. Datu izpēte</h2>
+<img src="class_exploration.png" alt="Datu izpēte">
+<p>Zemāk esošajā attēlā pa kreisi redzama klašu izmēru atšķirība, bet pa labi — pa vienai zīmei no katras 43 klases.</p>
+<h2 id="2">2. Eksperimentu salīdzinājums</h2>
+<img src="experiments.png" alt="Eksperimentu precizitāte">
+<table><tr><th>Eksperiments</th><th>Validācijas accuracy</th></tr><tr><td>baseline</td><td>0.9889</td></tr><tr><td>augmentation</td><td>0.9897</td></tr><tr><td>batchnorm_dropout</td><td>0.9903</td></tr></table>
+<p>Tabulā iekļauti 3 pabeigtie eksperimenti; labākais modelis izvēlēts tikai pēc validācijas rezultāta.</p>
+<h2 id="3">3. Labākā modeļa treniņa līknes</h2>
+<img src="training_curves.png" alt="Treniņa līknes">
+<p>Līknes atjauninātas katras epohas beigās. Pārmācīšanās sākumu nosaka vārdojošs starpības pieaugums starp treniņa un validācijas rezultātiem.</p>
+<h2 id="4">4. Testa rezultāti</h2>
+<p>Modelis sasniedza <b>98.5273%</b> accuracy un <b>0.9762</b> macro F1 testa kopā. Macro F1 svarīga nevienmērīgo klašu dēļ.</p>
+<h2 id="5">5. Kļūdu matrica</h2>
+<img src="confusion_matrix.png" alt="Kļūdu matrica">
+<p>Biežākā sajaukšana:</p><table><tr><th>Patiess</th><th>Minēts</th><th>Skaits</th></tr><tr><td>120 km/h</td><td>80 km/h</td><td>26</td></tr><tr><td>Bīstami pagriezieni</td><td>Citas briesmas</td><td>26</td></tr><tr><td>Galvenais ceļš</td><td>Braukt aizliegts</td><td>16</td></tr><tr><td>60 km/h</td><td>80 km/h</td><td>15</td></tr><tr><td>Krustojums ar mazāk svarīgu ceļu</td><td>Gājēji</td><td>15</td></tr></table>
+<h2 id="6">6. Zīmju minēšanas režģis</h2>
+<img src="prediction_grid.png" alt="Testa minējumi">
+<p>Zaļš rāmītis nozīmē pareizu minējumu, bet sarkans — kļūdu. Režģī iekļauti tipiski testa attēli ar dažādu izšķirtspēju un apgaismojumu.</p>
+<h2 id="7">7. Lielākās pārliecības kļūdas</h2>
+<img src="top_errors.png" alt="Top kļūdas">
+<p>Trīs kļūdas augstāko modeļa pārliecību attēlo zemāk; bieži iemesls ir zema izšķirtspēja, slīpums, klāts fons vai vizuāli līdzīgas zīmes.</p>
+<h2 id="8">8. Filtru redze</h2>
+<img src="feature_maps.png" alt="Filtru redze">
+<p>Pirmais Conv2D slānis meklē lokālus stūrus, malas, krāsu pārejas un kontrasta struktūras. Daži filtri var izcelt zīmes malu vai fonu atkarībā no aktivācijas.</p>
+</body></html>

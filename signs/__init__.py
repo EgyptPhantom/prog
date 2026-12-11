@@ -1,0 +1,1 @@
+"""Ceļa zīmju atpazīšanas projekts."""

@@ -1,0 +1,7 @@
+{
+  "name": "batchnorm_dropout",
+  "accuracy": 0.9902937420178799,
+  "dropout": 0.45,
+  "batch_norm": true,
+  "roi": true
+}
